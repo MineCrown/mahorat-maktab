@@ -6582,3 +6582,17 @@ html[data-mavzu='tungi'] .status-chip {
 .foto-katta-rasm { border-radius: 14px; overflow: hidden; }
 html[data-mavzu='tungi'] .mazmun-slidery { box-shadow: 0 18px 46px rgba(0,0,0,.2); }
 @media (max-width: 840px) { .mazmun-slidery { padding: 0 18px 16px; border-radius: 18px; } .slayder-yuqori-qator { margin-inline: -18px; padding-inline: 18px; } .mazmun-slayd { padding-top: 20px; } .slayd-sarlavha-qismi { grid-template-columns: 1fr; } .slayd-sarlavha-qismi h3 { font-size: clamp(1.45rem,7vw,2.15rem); } .slayder-pastki-qator { min-height: 50px !important; } }
+
+/* Admin panel controls and dark theme */
+.admin-grant-karta textarea { width: 100%; min-height: 210px; padding: 14px; border: 1px solid #dbe2eb; border-radius: 15px; background: #f8fafc; color: #15273d; font: 600 13px/1.65 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; resize: vertical; }
+.admin-grant-karta textarea:focus { outline: 3px solid rgba(255,145,0,.16); border-color: var(--asosiy); }
+.admin-sahifa.admin-dark { color: #e8eef8; background: radial-gradient(circle at 10% 0%, rgba(255,145,0,.1), transparent 34%), #08111f; }
+.admin-dark .admin-kirish, .admin-dark .admin-karta { background: rgba(15,28,45,.94); border-color: rgba(148,163,184,.18); color: #e8eef8; box-shadow: 0 22px 64px rgba(0,0,0,.28); }
+.admin-dark .admin-kirish > p, .admin-dark .admin-panel-boshi p, .admin-dark .admin-karta-sarlavha span, .admin-dark .admin-eslatma { color: #aebbd0; }
+.admin-dark .admin-karta input, .admin-dark .admin-karta textarea, .admin-dark .admin-forma input { background: #0b1728; color: #e8eef8; border-color: rgba(148,163,184,.25); }
+.admin-dark .admin-karta input:focus, .admin-dark .admin-karta textarea:focus { background: #102139; }
+.admin-dark .admin-ikkilamchi { background: #102139 !important; color: #e8eef8 !important; border-color: rgba(148,163,184,.3) !important; }
+.admin-dark .admin-eslatma { background: rgba(148,163,184,.1); }
+html[data-mavzu='tungi'] .mazmun-slidery { background: #0d1726; border-color: rgba(148,163,184,.18); color: #e8eef8; }
+html[data-mavzu='tungi'] .mazmun-slidery .slayder-yuqori-qator { background: #111d2d; }
+html[data-mavzu='tungi'] .mazmun-slidery .ustun-karta, html[data-mavzu='tungi'] .mazmun-slidery .qadam-karta, html[data-mavzu='tungi'] .mazmun-slidery .yangilik-karta { background: #111d2d; border-color: rgba(148,163,184,.16); }

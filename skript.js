@@ -17,6 +17,9 @@ const MAHORAT_DEFAULT_SETTINGS = {
   mapUrl: 'https://www.google.com/maps/search/?api=1&query=Namangan+shahri',
   workHours: 'Dushanba–Shanba, 08:00–18:00'
 };
+const GRAND_DEFAULTS = [
+  ['Omina Nabiyeva','Eng yuqori natija','9-sinf / Aniq fanlar','98','100'],['Azizbek Karimov','Yuqori reyting','8-sinf / Matematika','95','80'],['Jasmina Tursunova','Barqaror natija','7-sinf / Ingliz tili','93','70'],['Diyorbek Rahmonov','Faol ishtirokchi','6-sinf / Tabiiy fanlar','91','60'],['Malika Usmonova','Mustahkam bilim','9-sinf / Ingliz tili','89','50'],['Sardorbek Qodirov','Yaxshi natija','8-sinf / Aniq fanlar','87','45'],['Shahzoda Islomova','Yuqori intilish','7-sinf / Matematika','85','40'],['Bekzod Xolmatov','Faol tayyorgarlik','6-sinf / Ingliz tili','83','35'],['Dilnoza Yo‘ldosheva','Mehnatsevar o‘quvchi','5-sinf / Umumiy','81','30'],['Kamron Alimasutmedov','Top 10 yakuni','5-sinf / Umumiy','79','25']
+];
 
 function mahoratSozlamalariniOlish() {
   try {
@@ -76,7 +79,20 @@ function mahoratSozlamalariniQollash() {
   }
 }
 
+function grantNatijalariniQollash() {
+  const jadval = document.querySelector('.grand-jadval tbody');
+  if (!jadval) return;
+  let qatorlar = GRAND_DEFAULTS;
+  try { qatorlar = JSON.parse(localStorage.getItem('mahorat_grant_results') || 'null') || GRAND_DEFAULTS; } catch (error) {}
+  jadval.innerHTML = qatorlar.map((qator, index) => {
+    const [ism, izoh, yonalish, natija, grant] = qator;
+    const rankClass = index === 0 ? ' oltin' : index === 1 ? ' kumush' : index === 2 ? ' bronza' : '';
+    return `<tr class="${index === 0 ? 'birinchi-orin' : ''}"><td><span class="orin-nishon${rankClass}">${index + 1}</span></td><td><strong>${escapeHtml(ism)}</strong><small>${escapeHtml(izoh)}</small></td><td>${escapeHtml(yonalish)}</td><td><span class="foiz-belgi">${escapeHtml(natija)}%</span></td><td><div class="grand-progress"><span style="width:${Math.max(0,Math.min(100,Number(grant)||0))}%"></span></div><b>${escapeHtml(grant)}%</b></td><td><span class="status-chip">${Number(grant) >= 100 ? 'To‘liq grand' : `${escapeHtml(grant)}% grand`}</span></td></tr>`;
+  }).join('');
+}
+
 mahoratSozlamalariniQollash();
+grantNatijalariniQollash();
 
 document.querySelectorAll('img').forEach((rasm, index) => {
   rasm.decoding = 'async';
