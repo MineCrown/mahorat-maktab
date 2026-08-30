@@ -8,6 +8,81 @@ const yuklanishIchi = document.querySelector('.yuklanish-ichki');
 const sahifaBoshi = document.querySelector('.sahifa-boshi');
 const yuklanishBirMarta = sessionStorage.getItem('mahorat_loader_shown') === '1';
 
+const MAHORAT_DEFAULT_SETTINGS = {
+  phone: '+998 90 123 45 67',
+  email: 'info@mahoratmaktabi.uz',
+  address: 'Namangan shahri',
+  telegram: 'mahorat_maktabi_namangan',
+  instagram: 'mahorat_maktabi',
+  mapUrl: 'https://www.google.com/maps/search/?api=1&query=Namangan+shahri',
+  workHours: 'Dushanba–Shanba, 08:00–18:00'
+};
+
+function mahoratSozlamalariniOlish() {
+  try {
+    return { ...MAHORAT_DEFAULT_SETTINGS, ...JSON.parse(localStorage.getItem('mahorat_site_settings') || '{}') };
+  } catch (error) {
+    return { ...MAHORAT_DEFAULT_SETTINGS };
+  }
+}
+
+function foydalanuvchiNominiTozalash(qiymat) {
+  return String(qiymat || '').trim().replace(/^https?:\/\/(t\.me|www\.instagram\.com)\//i, '').replace(/^@/, '').replace(/\/$/, '');
+}
+
+function mahoratSozlamalariniQollash() {
+  const sozlama = mahoratSozlamalariniOlish();
+  const telefonHref = `tel:${sozlama.phone.replace(/[^+\d]/g, '')}`;
+  const telegramNomi = foydalanuvchiNominiTozalash(sozlama.telegram);
+  const instagramNomi = foydalanuvchiNominiTozalash(sozlama.instagram);
+  const telegramHref = `https://t.me/${telegramNomi}`;
+  const instagramHref = `https://www.instagram.com/${instagramNomi}/`;
+
+  document.querySelectorAll('a[href^="tel:"]').forEach((havola) => {
+    havola.href = telefonHref;
+    if (/\+998|qo‘ng‘iroq|qong/i.test(havola.textContent)) {
+      havola.innerHTML = havola.querySelector('i') ? `${havola.querySelector('i').outerHTML} ${sozlama.phone}` : sozlama.phone;
+    }
+  });
+  document.querySelectorAll('a[href^="mailto:"]').forEach((havola) => {
+    havola.href = `mailto:${sozlama.email}`;
+    havola.innerHTML = havola.querySelector('i') ? `${havola.querySelector('i').outerHTML} ${sozlama.email}` : sozlama.email;
+  });
+  document.querySelectorAll('a[href*="t.me/"]').forEach((havola) => { havola.href = telegramHref; });
+  document.querySelectorAll('a[href*="instagram.com/"]').forEach((havola) => { havola.href = instagramHref; });
+  document.querySelectorAll('a[href*="google.com/maps/search"]').forEach((havola) => {
+    if (/Namangan shahri/i.test(havola.textContent)) {
+      havola.href = sozlama.mapUrl;
+      havola.innerHTML = havola.querySelector('i') ? `${havola.querySelector('i').outerHTML} ${sozlama.address}` : sozlama.address;
+    }
+  });
+
+  document.querySelectorAll('p').forEach((matn) => {
+    if (matn.children.length) return;
+    matn.textContent = matn.textContent
+      .replace(/\+998 90 123 45 67/g, sozlama.phone)
+      .replace(/info@mahoratmaktabi\.uz/g, sozlama.email)
+      .replace(/Namangan shahri/g, sozlama.address)
+      .replace(/Dushanbadan shanbagacha[^.]*\./g, `${sozlama.workHours}.`);
+  });
+
+  const pastki = document.querySelector('.oyoq-pastki');
+  if (pastki && !pastki.querySelector('.admin-havola')) {
+    const admin = document.createElement('a');
+    admin.href = 'admin.html';
+    admin.className = 'admin-havola';
+    admin.innerHTML = '<i class="fa-solid fa-lock"></i> Admin';
+    pastki.appendChild(admin);
+  }
+}
+
+mahoratSozlamalariniQollash();
+
+document.querySelectorAll('img').forEach((rasm, index) => {
+  rasm.decoding = 'async';
+  if (index > 2 && !rasm.classList.contains('asosiy-rasm')) rasm.loading = 'lazy';
+});
+
 if (yuklanishBirMarta) {
   yuklanishEkrani?.classList.add('yashirildi');
   body?.classList.add('sahifa-tayyor');
@@ -65,7 +140,7 @@ function yuklanishFoiziniYurgizish() {
   }
 
   const boshlanganVaqt = performance.now();
-  const davomiylik = 2000;
+  const davomiylik = 850;
 
   function formatFoiz(qiymat) {
     return `${Math.min(100, Math.round(qiymat))}%`;
@@ -207,7 +282,7 @@ function koRinishAnimatsiyasiniYoqish() {
 function qahramonParallaksiniYoqish() {
   const rasm = document.querySelector('.qahramon-rasm .asosiy-rasm, .ichki-qahramon-rasm img');
   const qobiq = document.querySelector('.qahramon-rasm, .ichki-qahramon-rasm');
-  if (!rasm || !qobiq) return;
+  if (!rasm || !qobiq || window.innerWidth <= 840 || matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData) return;
 
   let band = false;
 
@@ -325,7 +400,7 @@ if (!yuklanishBirMarta) {
   setTimeout(() => {
     yuklandi = true;
     yuklanishniYakunlash();
-  }, 2400);
+  }, 1200);
 }
 
 
