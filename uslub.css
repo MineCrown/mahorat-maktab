@@ -6556,33 +6556,6 @@ html[data-mavzu='tungi'] .status-chip {
   }
 }
 
-/* Final carousel cleanup */
-.mazmun-slidery { position: relative; padding: 0 42px 20px; border: 1px solid color-mix(in srgb, var(--asosiy) 16%, var(--chiziq)); border-radius: 24px; background: var(--fon-ikkinchi); box-shadow: 0 18px 46px rgba(20,35,57,.07); }
-.slayder-yuqori-qator { margin: 0 -42px; padding: 16px 24px; border-bottom: 1px solid var(--chiziq); background: color-mix(in srgb, var(--fon-ikkinchi) 88%, var(--asosiy-yumshoq)); }
-.slayder-yorliq { border: 0; padding: 0; background: transparent; color: var(--matn-xira); font-size: .84rem; font-weight: 800; }
-.mazmun-slidery-trek { overflow: hidden; border-radius: 16px; }
-.mazmun-slayd { padding: 26px 0 10px; gap: 22px; min-height: auto !important; }
-.mazmun-slayd [data-jonlanish] { opacity: 1; filter: none; transform: none; transition: none; }
-.slayd-sarlavha-qismi { padding-inline: 2px; }
-.slayd-sarlavha-qismi h3 { max-width: 720px; font-size: clamp(1.7rem,2.65vw,2.55rem); }
-.slayd-panjarasi { gap: 14px; }
-.mazmun-slayd .ustun-karta, .mazmun-slayd .qadam-karta, .mazmun-slayd .yangilik-karta { border-radius: 16px; box-shadow: 0 10px 28px rgba(20,35,57,.06); }
-.mazmun-slayd .ustun-karta { padding: 22px; background: color-mix(in srgb, var(--fon-ikkinchi) 84%, var(--fon)); }
-.slayd-foyda-chiplar { gap: 8px; }
-.slayd-foyda-chip { min-height: 36px; padding: 8px 12px; font-size: .85rem; }
-.slayder-pastki-qator { margin: 6px 0 0; padding: 14px 0 0; }
-.slayder-holat-matni { display: none; }
-.slayder-past-boshqaruv { width: 100%; justify-content: center; margin: 0; gap: 14px; }
-.mazmun-slidery>.slayder-pastki-qator [data-slider-prev], .mazmun-slidery>.slayder-pastki-qator [data-slider-next] { position: static; transform: none !important; width: 38px; height: 38px; margin: 0; border-radius: 50%; }
-.slayder-nuqtalar { gap: 7px; }
-.slayder-nuqta { width: 8px; height: 8px; padding: 0; border: 0; background: color-mix(in srgb, var(--asosiy) 20%, var(--chiziq)); }
-.slayder-nuqta.faol { width: 24px; border-radius: 999px; background: var(--asosiy); }
-.foto-galereya-slider { padding: 0; border: 1px solid var(--chiziq); border-radius: 18px; background: var(--fon); box-shadow: none; }
-.foto-katta-slayd { gap: 18px; padding: 14px; }
-.foto-katta-rasm { border-radius: 14px; overflow: hidden; }
-html[data-mavzu='tungi'] .mazmun-slidery { box-shadow: 0 18px 46px rgba(0,0,0,.2); }
-@media (max-width: 840px) { .mazmun-slidery { padding: 0 18px 16px; border-radius: 18px; } .slayder-yuqori-qator { margin-inline: -18px; padding-inline: 18px; } .mazmun-slayd { padding-top: 20px; } .slayd-sarlavha-qismi { grid-template-columns: 1fr; } .slayd-sarlavha-qismi h3 { font-size: clamp(1.45rem,7vw,2.15rem); } .slayder-pastki-qator { min-height: 50px !important; } }
-
 /* Admin panel controls and dark theme */
 .admin-grant-karta textarea { width: 100%; min-height: 210px; padding: 14px; border: 1px solid #dbe2eb; border-radius: 15px; background: #f8fafc; color: #15273d; font: 600 13px/1.65 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; resize: vertical; }
 .admin-grant-karta textarea:focus { outline: 3px solid rgba(255,145,0,.16); border-color: var(--asosiy); }
@@ -6593,6 +6566,3 @@ html[data-mavzu='tungi'] .mazmun-slidery { box-shadow: 0 18px 46px rgba(0,0,0,.2
 .admin-dark .admin-karta input:focus, .admin-dark .admin-karta textarea:focus { background: #102139; }
 .admin-dark .admin-ikkilamchi { background: #102139 !important; color: #e8eef8 !important; border-color: rgba(148,163,184,.3) !important; }
 .admin-dark .admin-eslatma { background: rgba(148,163,184,.1); }
-html[data-mavzu='tungi'] .mazmun-slidery { background: #0d1726; border-color: rgba(148,163,184,.18); color: #e8eef8; }
-html[data-mavzu='tungi'] .mazmun-slidery .slayder-yuqori-qator { background: #111d2d; }
-html[data-mavzu='tungi'] .mazmun-slidery .ustun-karta, html[data-mavzu='tungi'] .mazmun-slidery .qadam-karta, html[data-mavzu='tungi'] .mazmun-slidery .yangilik-karta { background: #111d2d; border-color: rgba(148,163,184,.16); }
