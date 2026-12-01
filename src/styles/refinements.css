@@ -1,0 +1,44 @@
+.language-select {
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 1px solid #b8c2cf;
+  border-radius: 12px;
+  background: #fff;
+  color: #15273d;
+  font: 700 13px/1.2 inherit;
+  cursor: pointer;
+}
+[data-mavzu="tungi"] .language-select {
+  color: #edf3fb;
+  background: #142339;
+  border-color: #52657d;
+}
+:where(a, button, input, select, textarea):focus-visible {
+  outline: 3px solid #ef8b22;
+  outline-offset: 4px;
+}
+.qahramon-matn, .qahramon-rasm, .oddiy-karta, .bolim-boshi > * { min-width: 0; }
+.oddiy-karta p { overflow-wrap: anywhere; }
+html[lang="ru"] .qahramon h1,
+html[lang="en"] .qahramon h1 { font-size: clamp(2rem, 4.3vw, 4.5rem); line-height: 1.12; }
+@media (max-width: 600px) {
+  .ong-amallar { gap: 6px; }
+  .language-select { max-width: 64px; padding: 8px 5px; }
+  .bolim-boshi { flex-wrap: wrap; }
+  .qahramon-matn h1 { overflow-wrap: break-word; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+/* Show the complete supplied photographs, including group portraits. */
+img[src^="photos/"] { object-fit: contain !important; object-position: center !important; background: var(--fon-ikkinchi); }
+
+body.sahifa-tayyor { opacity: 1; visibility: visible; }
+.yuklanish-ekrani { display:none !important; }
+[data-mavzu="tungi"] .havolalar a { color: #e4ecf7; } [data-mavzu="tungi"] .qahramon-badge, [data-mavzu="tungi"] .mavzu-tugma { background: #17283d; color: #dce8f9; border-color: #40556e; }
