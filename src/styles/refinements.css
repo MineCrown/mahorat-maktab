@@ -38,12 +38,12 @@ html[lang="en"] .qahramon h1 { font-size: clamp(2rem, 4.3vw, 4.5rem); line-heigh
 
 /* Show the complete supplied photographs, including group portraits. */
 img[src^="photos/"] { object-fit: cover; object-position: center 55%; background: var(--fon-ikkinchi); }
-.oddiy-karta.rasmli-karta { padding: 0; overflow: hidden; }
+.oddiy-karta.rasmli-karta { position: relative; padding: 0; overflow: hidden; aspect-ratio: 4 / 3; }
 /* Keep translated reveal elements within the document viewport. */
 #root { overflow-x: clip; }
 html { overflow-x: hidden; }
 .qahramon { position: relative; }
-.oddiy-karta.rasmli-karta img { display: block; width: 100%; height: 100%; min-height: 300px; object-fit: cover; }
+.oddiy-karta.rasmli-karta img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; min-height: 0; object-fit: cover; }
 .qahramon-rasm .asosiy-rasm { max-height: 640px; object-position: center 65%; }
 .mazmun-slidery-trek { display: block; transform: none !important; height: auto !important; }
 .mazmun-slayd { display: none; }
@@ -51,7 +51,7 @@ html { overflow-x: hidden; }
 .mazmun-slayd.faol [data-jonlanish] { opacity: 1; transform: none; }
 @keyframes slide-reveal { from { opacity: 0; } to { opacity: 1; } }
 @media (max-width: 600px) {
-  .oddiy-karta.rasmli-karta img { min-height: 230px; max-height: 340px; }
+  .oddiy-karta.rasmli-karta { aspect-ratio: 4 / 3; }
 }
 
 body.sahifa-tayyor { opacity: 1; visibility: visible; }
