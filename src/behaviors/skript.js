@@ -443,7 +443,6 @@ function sliderlarniYoqish() {
     let joriy = 0;
     let vaqtlagich = null;
     let oxirgiMediaBalandligi = 0;
-    let oxirgiSliderBalandligi = 0;
 
     function nuqtalarniQurish() {
       if (!nuqtalarQatori) return [];
@@ -493,22 +492,7 @@ function sliderlarniYoqish() {
       });
     }
 
-    function sliderBalandliginiBarqarorla() {
-      const balandliklar = slaydlar
-        .map((slayd) => Math.ceil(slayd.offsetHeight))
-        .filter((balandlik) => balandlik > 0);
-
-      if (!balandliklar.length) return;
-
-      const engBaland = Math.max(...balandliklar);
-      if (!engBaland || engBaland === oxirgiSliderBalandligi) return;
-
-      oxirgiSliderBalandligi = engBaland;
-      trek.style.height = `${engBaland}px`;
-    }
-
     function slayderniYangilash() {
-      trek.style.transform = `translateX(-${joriy * 100}%)`;
       slaydlar.forEach((slayd, index) => {
         slayd.classList.toggle('faol', index === joriy);
         slayd.setAttribute('aria-hidden', index === joriy ? 'false' : 'true');
@@ -518,7 +502,7 @@ function sliderlarniYoqish() {
       });
 
       sliderIchidagiMedialarniBirxillashtir();
-      sliderBalandliginiBarqarorla();
+      // The active slide now determines its own height; hidden slides do not reserve space.
     }
 
     function keyingi() {
