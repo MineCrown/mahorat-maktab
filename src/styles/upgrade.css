@@ -32,3 +32,4 @@ html[data-mavzu='tungi'] .qahramon .qahramon-badge,html[data-mavzu='tungi'] .mav
 @media(max-width:400px){.school-gallery-image{height:400px!important}}
 .biligo-style-ai img,.biligo-style-chat header>img{object-fit:contain;flex-shrink:0}
 .support-dialog{scrollbar-width:none}.support-dialog::-webkit-scrollbar{display:none;width:0;height:0}
+.application-form .form-submit{background:#b84b08;color:#fff;font-weight:600}.application-form .form-submit:hover:not(:disabled){background:#9d3f06}.application-form .form-submit .ui-icon{color:inherit;width:18px;height:18px}
