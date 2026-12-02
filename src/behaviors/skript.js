@@ -23,7 +23,9 @@ const GRAND_DEFAULTS = [
 
 function mahoratSozlamalariniOlish() {
   try {
-    return { ...MAHORAT_DEFAULT_SETTINGS, ...JSON.parse(localStorage.getItem('mahorat_site_settings') || '{}') };
+    const settings = { ...MAHORAT_DEFAULT_SETTINGS, ...JSON.parse(localStorage.getItem('mahorat_site_settings') || '{}') };
+    if (String(settings.phone).replace(/\D/g, '') === '998901234567') settings.phone = MAHORAT_DEFAULT_SETTINGS.phone;
+    return settings;
   } catch (error) {
     return { ...MAHORAT_DEFAULT_SETTINGS };
   }
