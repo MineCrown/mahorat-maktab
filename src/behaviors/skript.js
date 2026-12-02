@@ -9,7 +9,7 @@ const sahifaBoshi = document.querySelector('.sahifa-boshi');
 const yuklanishBirMarta = true;
 
 const MAHORAT_DEFAULT_SETTINGS = {
-  phone: '+998 90 123 45 67',
+  phone: '+998 95 422 00 44',
   email: 'info@mahoratmaktabi.uz',
   address: 'Namangan shahri',
   telegram: 'mahorat_maktabi_namangan',
@@ -63,7 +63,7 @@ function mahoratSozlamalariniQollash() {
   document.querySelectorAll('p').forEach((matn) => {
     if (matn.children.length) return;
     matn.textContent = matn.textContent
-      .replace(/\+998 90 123 45 67/g, sozlama.phone)
+      .replace(/\+998 95 422 00 44/g, sozlama.phone)
       .replace(/info@mahoratmaktabi\.uz/g, sozlama.email)
       .replace(/Namangan shahri/g, sozlama.address)
       .replace(/Dushanbadan shanbagacha[^.]*\./g, `${sozlama.workHours}.`);

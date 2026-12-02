@@ -91,7 +91,7 @@ export default function Page() {
             </i>
             {" Telefon raqami"}
           </span>
-          <input name={"phone"} type={"tel"} placeholder={"+998 90 123 45 67"} required={true} />
+          <input name={"phone"} type={"tel"} placeholder={"+998 95 422 00 44"} required={true} />
         </label>
         <label className={"admin-karta"}>
           <span>

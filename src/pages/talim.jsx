@@ -618,11 +618,11 @@ export default function Page() {
               </a>
             </li>
             <li>
-              <a href={"tel:+998901234567"}>
+              <a href={"tel:+998954220044"}>
                 <i className={"fa-solid fa-phone"} style={{"color":"rgb(255, 133, 0)"}}>
 
                 </i>
-                {" +998 90 123 45 67"}
+                {" +998 95 422 00 44"}
               </a>
             </li>
             <li>

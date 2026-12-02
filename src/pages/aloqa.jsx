@@ -104,8 +104,8 @@ export default function Page() {
               {"Telefon va messenjer"}
             </strong>
             <p>
-              <a href={"tel:+998901234567"}>
-                {"+998 90 123 45 67"}
+              <a href={"tel:+998954220044"}>
+                {"+998 95 422 00 44"}
               </a>
               {" raqami orqali qabul bilan bog‘lanish mumkin. Ish vaqti\n              davomida murojaatlar qabul\n              qilinadi."}
             </p>
@@ -253,7 +253,7 @@ export default function Page() {
                 <a href={"https://www.google.com/maps/search/?api=1&query=Namangan%2C%20Iqro%20IT-MED%20School"} target={"_blank"} rel={"noopener"}>
                   {"Xaritada ochish"}
                 </a>
-                <a href={"tel:+998901234567"}>
+                <a href={"tel:+998954220044"}>
                   {"Qo‘ng‘iroq qilish"}
                 </a>
               </div>
@@ -279,7 +279,7 @@ export default function Page() {
                 <a href={"https://www.google.com/maps/search/?api=1&query=41%C2%B000%2724.4%22N%2071%C2%B041%2740.8%22E"} target={"_blank"} rel={"noopener"}>
                   {"Xaritada ochish"}
                 </a>
-                <a href={"tel:+998901234567"}>
+                <a href={"tel:+998954220044"}>
                   {"Qo‘ng‘iroq qilish"}
                 </a>
               </div>
@@ -374,11 +374,11 @@ export default function Page() {
               </a>
             </li>
             <li>
-              <a href={"tel:+998901234567"}>
+              <a href={"tel:+998954220044"}>
                 <i className={"fa-solid fa-phone"} style={{"color":"rgb(255, 133, 0)"}}>
 
                 </i>
-                {" +998 90 123 45 67"}
+                {" +998 95 422 00 44"}
               </a>
             </li>
             <li>

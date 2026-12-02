@@ -2,7 +2,7 @@ const ADMIN_PASSWORD = 'omad';
 const SETTINGS_KEY = 'mahorat_site_settings';
 const SESSION_KEY = 'mahorat_admin_logged_in';
 const DEFAULT_SETTINGS = {
-  phone: '+998 90 123 45 67',
+  phone: '+998 95 422 00 44',
   email: 'info@mahoratmaktabi.uz',
   address: 'Namangan shahri',
   telegram: 'mahorat_maktabi_namangan',
