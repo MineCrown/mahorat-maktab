@@ -54,6 +54,38 @@ html { overflow-x: hidden; }
   .oddiy-karta.rasmli-karta { aspect-ratio: 4 / 3; }
 }
 
+.school-gallery { width: min(1320px, calc(100% - 64px)); margin: 90px auto; }
+.school-gallery-heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 28px; }
+.school-gallery-heading p { color: var(--asosiy); font-weight: 600; margin: 0 0 12px; }
+.school-gallery-heading h2 { font-size: clamp(30px, 4vw, 58px); line-height: 1.12; letter-spacing: -.04em; margin: 0; color: var(--matn); }
+.school-gallery-controls { display: flex; gap: 10px; flex-shrink: 0; }
+.school-gallery-controls button { width: 52px; height: 52px; border-radius: 50%; background: var(--kartochka); color: var(--matn); border: 1px solid var(--chiziq); font-size: 25px; cursor: pointer; transition: background .2s, transform .2s; }
+.school-gallery-controls button:hover { background: var(--asosiy); color: white; transform: translateY(-3px); }
+.school-gallery-feature { margin: 0; border-radius: 24px; overflow: hidden; border: 1px solid var(--chiziq); background: var(--kartochka); }
+.school-gallery-image { height: clamp(420px, 52vw, 720px); display: flex; justify-content: center; background: var(--fon-uchinchi); overflow: hidden; touch-action: pan-y; }
+.school-gallery-image img { display: block; height: 100%; width: 100%; object-fit: contain; object-position: center; background: transparent; }
+.school-gallery-feature figcaption { padding: 24px 28px; display: flex; justify-content: space-between; gap: 24px; color: var(--matn); font-size: 19px; font-weight: 600; line-height: 1.5; }
+.school-gallery-feature figcaption span:last-child { white-space: nowrap; color: var(--matn-xira); font-size: 14px; }
+.school-gallery-thumbnails { display: flex; gap: 12px; overflow-x: auto; padding: 20px 3px 10px; scrollbar-width: thin; }
+.school-gallery-thumbnails button { padding: 3px; flex: 0 0 100px; height: 78px; border: 2px solid transparent; border-radius: 12px; background: transparent; cursor: pointer; }
+.school-gallery-thumbnails button[aria-pressed="true"] { border-color: var(--asosiy); }
+.school-gallery-thumbnails img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 7px; }
+.mazmun-slidery { max-width: 1320px; margin-inline: auto; padding: 32px !important; }
+.mazmun-slidery > .slayder-pastki-qator { position: static; margin-top: 24px; }
+.mazmun-slidery > .slayder-pastki-qator [data-slider-prev],
+.mazmun-slidery > .slayder-pastki-qator [data-slider-next] { position: static; transform: none; }
+.yangilik-karta.rasmli-karta img { height: auto !important; aspect-ratio: 4 / 3; object-fit: cover; }
+@media (max-width: 700px) {
+  .school-gallery { width: calc(100% - 32px); margin-block: 56px; }
+  .school-gallery-heading { align-items: center; gap: 12px; }
+  .school-gallery-heading h2 { font-size: 30px; }
+  .school-gallery-controls button { width: 42px; height: 42px; }
+  .school-gallery-image { height: 440px; height: min(120vw, 520px); }
+  .school-gallery-image[data-landscape="true"] { height: auto; aspect-ratio: 16 / 9; }
+  .school-gallery-feature figcaption { padding: 18px; font-size: 16px; }
+  .school-gallery-thumbnails button { flex-basis: 78px; height: 64px; }
+  .mazmun-slidery { padding: 18px !important; }
+}
 body.sahifa-tayyor { opacity: 1; visibility: visible; }
 .yuklanish-ekrani { display:none !important; }
 [data-mavzu="tungi"] .havolalar a { color: #e4ecf7; } [data-mavzu="tungi"] .qahramon-badge, [data-mavzu="tungi"] .mavzu-tugma { background: #17283d; color: #dce8f9; border-color: #40556e; }

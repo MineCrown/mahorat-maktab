@@ -10,6 +10,7 @@ function App() {
       await import('./behaviors/skript.js');
       await import('./behaviors/translations.js');
       await import('./behaviors/languages.js');
+      await import('./behaviors/motion.js');
     }
     initializeInteractions();
   }, []);

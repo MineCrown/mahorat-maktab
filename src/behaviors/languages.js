@@ -22,7 +22,7 @@
     const walker = document.createTreeWalker(document.documentElement, NodeFilter.SHOW_TEXT);
     while (walker.nextNode()) {
       const node = walker.currentNode;
-      if (node.parentElement.closest('script,style,noscript,svg,.language-select')) continue;
+      if (node.parentElement.closest('script,style,noscript,svg,.language-select,[data-react-i18n]')) continue;
       const stored = originalText.get(node);
       const source = stored && node.textContent === stored.rendered ? stored.source : node.textContent;
       const rendered = language === 'uz' ? source : translate(source);
@@ -30,7 +30,7 @@
       originalText.set(node, { source, rendered });
     }
     document.querySelectorAll('[aria-label],[placeholder],img[alt],meta[name="description"]').forEach(element => {
-      if (element === select) return;
+      if (element === select || element.closest("[data-react-i18n]")) return;
       const stored = originalAttributes.get(element) || {};
       for (const attribute of ['aria-label', 'placeholder', 'alt', 'content']) {
         if (!element.hasAttribute(attribute)) continue;

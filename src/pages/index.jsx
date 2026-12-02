@@ -1,4 +1,5 @@
 import React from "react";
+import SchoolGallery from '../components/SchoolGallery.jsx';
 export default function Page() {
  return <>
   <header className={"sahifa-boshi"}>
@@ -347,84 +348,6 @@ export default function Page() {
               <div className={"slayd-sarlavha-qismi"}>
                 <div>
                   <span className={"slayd-ust-belgi"}>
-                    {"03 · Foto lavhalar"}
-                  </span>
-                  <h3>
-                    {"Maktab muhitidan jonli va kengroq ko‘rinishlar"}
-                  </h3>
-                </div>
-                <p>
-                  {"Rasmlar balandroq ko‘rinishda joylashtirildi va slider ichida almashib turadigan sahifa hissini\n                  beradi."}
-                </p>
-              </div>
-              <div className={"foto-galereya-slider"} data-gallery-slider={""} data-slider-delay={"4300"}>
-                <div className={"foto-galereya-track"}>
-                  <article className={"foto-katta-slayd"}>
-                    <div className={"foto-katta-rasm"}>
-                      <img src={"photos/school-11.webp"} alt={"Mahorat maktabi o‘quvchilari"} decoding={"async"} loading={"lazy"} />
-                    </div>
-                    <div className={"foto-katta-matn"}>
-                      <strong>
-                        {"Dars jarayoni"}
-                      </strong>
-                      <p>
-                        {"Sokin, tartibli va faol ishtirok muhitida darslar aniq reja asosida olib boriladi."}
-                      </p>
-                    </div>
-                  </article>
-                  <article className={"foto-katta-slayd"}>
-                    <div className={"foto-katta-rasm"}>
-                      <img src={"photos/school-8.webp"} alt={"O‘quvchilarni taqdirlash"} decoding={"async"} loading={"lazy"} />
-                    </div>
-                    <div className={"foto-katta-matn"}>
-                      <strong>
-                        {"Ichki muhit"}
-                      </strong>
-                      <p>
-                        {"Toza, yorug‘ va qulay joylashuv o‘quvchiga o‘zini erkin va xotirjam his qilishga yordam beradi.\n                      "}
-                      </p>
-                    </div>
-                  </article>
-                  <article className={"foto-katta-slayd"}>
-                    <div className={"foto-katta-rasm"}>
-                      <img src={"photos/school-9.webp"} alt={"O‘quvchilar chiqishi"} decoding={"async"} loading={"lazy"} />
-                    </div>
-                    <div className={"foto-katta-matn"}>
-                      <strong>
-                        {"Yaqin ishlash"}
-                      </strong>
-                      <p>
-                        {"Har bir o‘quvchiga alohida e’tibor berilib, ustoz va bola o‘rtasidagi aloqa mustahkam ushlab\n                        boriladi."}
-                      </p>
-                    </div>
-                  </article>
-                </div>
-                <div className={"foto-galereya-pastki"}>
-                  <div className={"foto-galereya-izoh"}>
-                    {"Rasmlar avtomatik almashadi va tugmalar orqali ham boshqariladi."}
-                  </div>
-                  <div className={"foto-galereya-boshqaruv"}>
-                    <button className={"slayder-tugma"} type={"button"} data-gallery-prev={""} aria-label={"Oldingi rasm"}>
-                      <i className={"fa-solid fa-chevron-left"}>
-
-                      </i>
-                    </button>
-                    <div className={"foto-galereya-nuqtalar"} data-gallery-dots={""}>
-
-                    </div>
-                    <button className={"slayder-tugma"} type={"button"} data-gallery-next={""} aria-label={"Keyingi rasm"}>
-                      <i className={"fa-solid fa-chevron-right"}>
-
-                      </i>
-                    </button>
-                  </div>
-                </div>
-              </div>
-            </article>
-            <article className={"mazmun-slayd"}>
-              <div className={"slayd-sarlavha-qismi"}>
-                <div>
-                  <span className={"slayd-ust-belgi"}>
                     {"04 · Qabul bosqichlari"}
                   </span>
                   <h3>
@@ -512,6 +435,7 @@ export default function Page() {
         </div>
       </div>
     </section>
+    <SchoolGallery />
     <section className={"bolim sertifikat-bolim"}>
       <div className={"konteyner"}>
         <div className={"bolim-boshi sertifikat-boshi"}>
