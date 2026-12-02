@@ -1,3 +1,4 @@
+import Support from '../components/Support.jsx';
 import React from "react";
 export default function Page() {
  return <>
@@ -319,10 +320,10 @@ export default function Page() {
           {"© 2026 Mahorat Maktabi. Barcha huquqlar himoyalangan."}
         </span>
         <span>
-          {"Sayt maktab uslubida yangidan yig‘ildi."}
+          {"Mahorat — birga o‘sish sari."}
         </span>
       </div>
     </div>
   </footer>
- </>;
+ <Support /></>;
 }

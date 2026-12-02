@@ -3,6 +3,7 @@ import { hydrateRoot } from 'react-dom/client';
 import Page from './pages/index.jsx';
 import './styles/uslub.css';
 import './styles/refinements.css';
+import './styles/upgrade.css';
 
 function App() {
   useEffect(() => {

@@ -1,3 +1,4 @@
+import Support from '../components/Support.jsx';
 import React from "react";
 import SchoolGallery from '../components/SchoolGallery.jsx';
 export default function Page() {
@@ -114,22 +115,7 @@ export default function Page() {
         </div>
         <div className={"qahramon-rasm"} data-kirish={"3"}>
           <img className={"asosiy-rasm"} src={"photos/school-2.webp"} alt={"Maktabning kechki ko‘rinishi"} decoding={"async"} loading={"eager"} fetchPriority={"high"} />
-          <div className={"ustma-karta ustma-bir"}>
-            <strong>
-              {"Shinam muhit"}
-            </strong>
-            <span>
-              {"O‘quvchi markazidagi qulay sinf xonalari"}
-            </span>
-          </div>
-          <div className={"ustma-karta ustma-ikki"}>
-            <strong>
-              {"Kuzatuv tizimi"}
-            </strong>
-            <span>
-              {"Natija, davomat va topshiriqlar bir joyda"}
-            </span>
-          </div>
+          <div className="hero-photo-caption"><span>MAHORAT IT–MED SCHOOL</span><strong>Kelajak shu yerdan boshlanadi.</strong></div>
         </div>
       </div>
     </section>
@@ -219,7 +205,7 @@ export default function Page() {
               {"Bir joyda ko‘proq ma’lumot"}
             </span>
             <h2>
-              {"Asosiy bo‘limlar endi bitta chiroyli slider ichida"}
+              {"Mahoratda har bir kun — yangi imkoniyat"}
             </h2>
           </div>
         </div>
@@ -355,7 +341,7 @@ export default function Page() {
                   </h3>
                 </div>
                 <p>
-                  {"Qabul bosqichlari endi balandroq kartalar va yakuniy chaqiruv bloki bilan bitta slaydga yig‘ildi."}
+                  {"Maktab bilan tanishing, savollaringizga javob oling va qabul uchun murojaat qoldiring."}
                 </p>
               </div>
               <div className={"slayd-qadam-qismi"}>
@@ -559,7 +545,7 @@ export default function Page() {
                 {"Oylik to‘lov"}
               </span>
               <h3>
-                {"Yo‘nalish bo‘yicha namunaviy paketlar"}
+                {"Sinflar bo‘yicha oylik to‘lov"}
               </h3>
               <p>
                 {"Har bir guruh uchun qulay oylik format tayyorlangan. Yakuniy summa sinf, fanlar soni va guruh turiga qarab aniqlanadi."}
@@ -569,40 +555,40 @@ export default function Page() {
               <div className={"narx-satri"}>
                 <div>
                   <strong>
-                    {"Boshlang‘ich tayyorlov"}
+                    {"1–4-sinflar"}
                   </strong>
                   <span>
                     {"Asosiy fanlar va moslashuv darslari"}
                   </span>
                 </div>
                 <b>
-                  {"2 690 000 so‘m"}
+                  {"2 400 000 so‘m"}
                 </b>
               </div>
               <div className={"narx-satri"}>
                 <div>
                   <strong>
-                    {"Standart ta’lim"}
+                    {"5–7-sinflar"}
                   </strong>
                   <span>
                     {"Haftalik nazorat va muntazam topshiriqlar"}
                   </span>
                 </div>
                 <b>
-                  {"2 890 000 so‘m"}
+                  {"2 600 000 so‘m"}
                 </b>
               </div>
               <div className={"narx-satri"}>
                 <div>
                   <strong>
-                    {"Kuchaytirilgan yo‘nalish"}
+                    {"8–11-sinflar"}
                   </strong>
                   <span>
                     {"Qo‘shimcha mashg‘ulotlar va chuqurlashtirilgan darslar"}
                   </span>
                 </div>
                 <b>
-                  {"2 190 000 so‘m"}
+                  {"2 800 000 so‘m"}
                 </b>
               </div>
             </div>
@@ -909,10 +895,10 @@ export default function Page() {
           {"© 2026 Mahorat Maktabi. Barcha huquqlar himoyalangan."}
         </span>
         <span>
-          {"Sayt maktab uslubida yangidan yig‘ildi."}
+          {"Mahorat — birga o‘sish sari."}
         </span>
       </div>
     </div>
   </footer>
- </>;
+ <Support /></>;
 }

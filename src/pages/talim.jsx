@@ -1,3 +1,4 @@
+import Support from '../components/Support.jsx';
 import React from "react";
 export default function Page() {
  return <>
@@ -72,7 +73,7 @@ export default function Page() {
           </p>
           <div className={"qator-matn"}>
             <span className={"qator-chip"}>
-              {"Boshlang‘ich tayyorlov"}
+              {"1–4-sinflar"}
             </span>
             <span className={"qator-chip"}>
               {"Asosiy\n              fanlar"}
@@ -412,7 +413,7 @@ export default function Page() {
                 {"Oylik to‘lov"}
               </span>
               <h3>
-                {"Yo‘nalish bo‘yicha namunaviy paketlar"}
+                {"Sinflar bo‘yicha oylik to‘lov"}
               </h3>
               <p>
                 {"Har bir guruh uchun qulay oylik format tayyorlangan. Yakuniy summa sinf, fanlar soni va guruh turiga qarab aniqlanadi."}
@@ -422,40 +423,40 @@ export default function Page() {
               <div className={"narx-satri"}>
                 <div>
                   <strong>
-                    {"Boshlang‘ich tayyorlov"}
+                    {"1–4-sinflar"}
                   </strong>
                   <span>
                     {"Asosiy fanlar va moslashuv darslari"}
                   </span>
                 </div>
                 <b>
-                  {"2 690 000 so‘m"}
+                  {"2 400 000 so‘m"}
                 </b>
               </div>
               <div className={"narx-satri"}>
                 <div>
                   <strong>
-                    {"Standart ta’lim"}
+                    {"5–7-sinflar"}
                   </strong>
                   <span>
                     {"Haftalik nazorat va muntazam topshiriqlar"}
                   </span>
                 </div>
                 <b>
-                  {"2 890 000 so‘m"}
+                  {"2 600 000 so‘m"}
                 </b>
               </div>
               <div className={"narx-satri"}>
                 <div>
                   <strong>
-                    {"Kuchaytirilgan yo‘nalish"}
+                    {"8–11-sinflar"}
                   </strong>
                   <span>
                     {"Qo‘shimcha mashg‘ulotlar va chuqurlashtirilgan darslar"}
                   </span>
                 </div>
                 <b>
-                  {"2 190 000 so‘m"}
+                  {"2 800 000 so‘m"}
                 </b>
               </div>
             </div>
@@ -658,10 +659,10 @@ export default function Page() {
           {"© 2026 Mahorat Maktabi. Barcha huquqlar himoyalangan."}
         </span>
         <span>
-          {"Sayt maktab uslubida yangidan yig‘ildi."}
+          {"Mahorat — birga o‘sish sari."}
         </span>
       </div>
     </div>
   </footer>
- </>;
+ <Support /></>;
 }

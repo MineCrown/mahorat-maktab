@@ -1,3 +1,4 @@
+import Support from '../components/Support.jsx';
 import React from "react";
 export default function Page() {
  return <>
@@ -301,10 +302,10 @@ export default function Page() {
             <div className={"ilova-telefonlar"}>
               <div className={"ilova-telefon-karta ilova-telefon-karta--yakka"}>
                 <div className={"ilova-telefon-ramka"}>
-                  <img src={"photos/school-10.webp"} alt={"Tadbir ishtirokchilari"} decoding={"async"} loading={"lazy"} />
+                  <img src={"img/unnamed-removebg-preview.png"} alt={"Mahorat School ilovasi"} decoding={"async"} loading={"lazy"} />
                 </div>
                 <a className={"toq-tugma ilova-telefon-tugma"} href={"https://play.google.com/store/apps/details?id=uz.unical.mahoratschool.parent&hl=uz"} target={"_blank"} rel={"noopener"}>
-                  {"Tortish"}
+                  {"Yuklab olish"}
                 </a>
               </div>
             </div>
@@ -382,10 +383,10 @@ export default function Page() {
             <div className={"ilova-telefonlar"}>
               <div className={"ilova-telefon-karta ilova-telefon-karta--yakka"}>
                 <div className={"ilova-telefon-ramka"}>
-                  <img src={"photos/school-11.webp"} alt={"Mahorat maktabi o‘quvchilari"} decoding={"async"} loading={"lazy"} />
+                  <img src={"img/unnamed-removebg-preview.png"} alt={"Mahorat School ilovasi"} decoding={"async"} loading={"lazy"} />
                 </div>
                 <a className={"toq-tugma ilova-telefon-tugma"} href={"https://play.google.com/store/apps/details?id=uz.unical.mahoratschool.teacher"} target={"_blank"} rel={"noopener"}>
-                  {"Tortish"}
+                  {"Yuklab olish"}
                 </a>
               </div>
             </div>
@@ -601,10 +602,10 @@ export default function Page() {
           {"© 2026 Mahorat Maktabi. Barcha huquqlar himoyalangan."}
         </span>
         <span>
-          {"Sayt maktab uslubida yangidan yig‘ildi."}
+          {"Mahorat — birga o‘sish sari."}
         </span>
       </div>
     </div>
   </footer>
- </>;
+ <Support /></>;
 }

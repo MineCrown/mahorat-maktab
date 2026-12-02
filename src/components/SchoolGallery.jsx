@@ -1,11 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
+import Icon from './Icon.jsx';
 
-const photos = [11, 8, 9, 3, 4, 5, 6, 7, 10, 1, 2, 12, 13, 14, 15, 16];
+const photos = [11, 8, 9, 3, 4, 5, 6, 7, 10, 1, 2, 12, 13, 15, 16];
 const copy = {
-  uz: { title: 'Maktab hayoti — suratlarda', subtitle: 'Birga o‘rganamiz. Birga ulg‘ayamiz.', previous: 'Oldingi surat', next: 'Keyingi surat', photo: 'Surat', captions: ['Mahorat maktabi o‘quvchilari', 'Taqdirlash marosimi', 'O‘quvchilar chiqishi', 'Bayram ishtirokchilari', 'Maktab tadbiridan lavha', 'Maktab hovlisidagi sahna', 'Maktabdagi uchrashuv', 'Ijodiy ishlar ko‘rgazmasi', 'Tadbir ishtirokchilari', 'Maktab binosi', 'Maktabning kechki ko‘rinishi', 'Maktabdagi yig‘ilish', 'Bayramdagi o‘quvchilar', 'Sinfdagi quvnoq lahzalar', 'Maktabning qishki ko‘rinishi', 'Qishda maktab kirish qismi'] },
-  ru: { title: 'Школьная жизнь в фотографиях', subtitle: 'Учимся вместе. Растём вместе.', previous: 'Предыдущее фото', next: 'Следующее фото', photo: 'Фото', captions: ['Ученики школы Mahorat', 'Церемония награждения', 'Выступление учеников', 'Участники праздника', 'Школьное мероприятие', 'Сцена во дворе школы', 'Встреча в школе', 'Выставка творческих работ', 'Участники мероприятия', 'Здание школы', 'Школа вечером', 'Встреча в школе', 'Ученики на празднике', 'Весёлые моменты в классе', 'Школа зимой', 'Вход в школу зимой'] },
-  en: { title: 'A glimpse of school life', subtitle: 'Learning together. Growing together.', previous: 'Previous photo', next: 'Next photo', photo: 'Photo', captions: ['Mahorat School students', 'Award ceremony', 'Student performance', 'Celebration participants', 'A school event', 'The school courtyard stage', 'A meeting at school', 'Creative work exhibition', 'Event participants', 'Our school building', 'Our school in the evening', 'A gathering at school', 'Students at a celebration', 'Happy moments in the classroom', 'Our school in winter', 'The school entrance in winter'] }
+  uz: { title: 'Maktab hayoti — suratlarda', subtitle: 'Birga o‘rganamiz. Birga ulg‘ayamiz.', previous: 'Oldingi surat', next: 'Keyingi surat', photo: 'Surat', captions: ['Mahorat maktabi o‘quvchilari', 'Taqdirlash marosimi', 'O‘quvchilar chiqishi', 'Bayram ishtirokchilari', 'Maktab tadbiridan lavha', 'Maktab hovlisidagi sahna', 'Maktabdagi uchrashuv', 'Ijodiy ishlar ko‘rgazmasi', 'Tadbir ishtirokchilari', 'Maktab binosi', 'Maktabning kechki ko‘rinishi', 'Maktabdagi yig‘ilish', 'Bayramdagi o‘quvchilar', 'Maktabning qishki ko‘rinishi', 'Qishda maktab kirish qismi'] },
+  ru: { title: 'Школьная жизнь в фотографиях', subtitle: 'Учимся вместе. Растём вместе.', previous: 'Предыдущее фото', next: 'Следующее фото', photo: 'Фото', captions: ['Ученики школы Mahorat', 'Церемония награждения', 'Выступление учеников', 'Участники праздника', 'Школьное мероприятие', 'Сцена во дворе школы', 'Встреча в школе', 'Выставка творческих работ', 'Участники мероприятия', 'Здание школы', 'Школа вечером', 'Встреча в школе', 'Ученики на празднике', 'Школа зимой', 'Вход в школу зимой'] },
+  en: { title: 'A glimpse of school life', subtitle: 'Learning together. Growing together.', previous: 'Previous photo', next: 'Next photo', photo: 'Photo', captions: ['Mahorat School students', 'Award ceremony', 'Student performance', 'Celebration participants', 'A school event', 'The school courtyard stage', 'A meeting at school', 'Creative work exhibition', 'Event participants', 'Our school building', 'Our school in the evening', 'A gathering at school', 'Students at a celebration', 'Our school in winter', 'The school entrance in winter'] }
 };
 
 export default function SchoolGallery() {
@@ -34,11 +35,11 @@ export default function SchoolGallery() {
     <div className="school-gallery-heading">
       <div><p>{text.subtitle}</p><h2 id="school-gallery-title">{text.title}</h2></div>
       <div className="school-gallery-controls">
-        <button type="button" onClick={() => move(-1)} aria-label={text.previous}>←</button>
-        <button type="button" onClick={() => move(1)} aria-label={text.next}>→</button>
+        <button type="button" onClick={() => move(-1)} aria-label={text.previous}><Icon name="left"/></button>
+        <button type="button" onClick={() => move(1)} aria-label={text.next}><Icon name="right"/></button>
       </div>
     </div>
-    <figure className="school-gallery-feature">
+    <div className="gallery-layout"><figure className="school-gallery-feature">
       <div className="school-gallery-image" data-landscape={[11, 12, 13].includes(photos[index])} onTouchStart={event => { touchStart.current = event.touches[0].clientX; }} onTouchEnd={event => {
         if (touchStart.current === null) return;
         const distance = event.changedTouches[0].clientX - touchStart.current;
@@ -53,6 +54,6 @@ export default function SchoolGallery() {
       {photos.map((number, item) => <button key={number} type="button" aria-label={`${text.photo} ${item + 1}: ${text.captions[item]}`} aria-pressed={item === index} onClick={() => setIndex(item)}>
         <img src={`photos/school-${number}.webp`} alt="" loading="lazy" decoding="async" />
       </button>)}
-    </div>
+    </div></div>
   </section>;
 }

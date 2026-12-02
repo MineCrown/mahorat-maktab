@@ -1,3 +1,4 @@
+import Support from '../components/Support.jsx';
 import React from "react";
 export default function Page() {
  return <>
@@ -772,5 +773,5 @@ export default function Page() {
       </div>
     </div>
   </footer>
- </>;
+ <Support /></>;
 }
