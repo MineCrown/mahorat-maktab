@@ -143,7 +143,7 @@ export default function Page() {
               {"So‘nggi katta yangilik"}
             </span>
             <h2>
-              {"Bizda 3-chorak Grand Imtihoni bo‘lib o‘tdi"}
+              {"Bizda 1-chorak Grand Imtihoni bo‘lib o‘tdi"}
             </h2>
             <p>
               {"Grand Imtihon davomida o‘quvchilar o‘z bilimini sinovdan o‘tkazdi, ustozlar esa natijalarni yo‘nalishlar\n              bo‘yicha tahlil qilishni boshladi. Imtihon jarayonida intizom, vaqtga ishlash va mavzularni mustahkamlash\n              darajasi alohida kuzatildi."}
@@ -156,7 +156,7 @@ export default function Page() {
                 {"Grand Imtihon"}
               </span>
               <span>
-                {"3-chorak tahlili"}
+                {"1-chorak tahlili"}
               </span>
               <span>
                 {"Top 10 natija"}

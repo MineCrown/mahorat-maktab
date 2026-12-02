@@ -1856,3 +1856,5 @@ window.MAHORAT_TRANSLATIONS = {
     "en": "Close menu"
   }
 };
+
+Object.assign(window.MAHORAT_TRANSLATIONS, {'Bizda 1-chorak Grand Imtihoni bo‘lib o‘tdi': {ru: 'У нас прошёл грантовый экзамен за 1-ю четверть', en: 'Our first-quarter scholarship exam took place'}, '1-chorak tahlili': {ru: 'Анализ за 1-ю четверть', en: 'First-quarter analysis'}});
