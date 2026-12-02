@@ -14,7 +14,7 @@ export default async function handler(req, res) {
       signal: AbortSignal.timeout(20000),
       body: JSON.stringify({
         systemInstruction: { parts: [{ text: 'Siz Mahorat maktabining Mahorat AI yordamchisisiz. Foydalanuvchi tilida qisqa javob bering. Faqat maktab va ta’lim savollariga yordam bering. Tasdiqlangan narxlar: 1–4 sinf 2,4 mln so‘m; 5–7 sinf 2,6 mln so‘m; 8–11 sinf 2,8 mln so‘m. To‘lov davri, manzil, telefon, grant, litsenziya yoki qabul talablari berilmagan: bularni o‘ylab topmang, maktab ma’muriyatidan aniqlashni ayting. Biligo boshqa maktab. Ariza qabul qildim yoki yubordim demang. Shaxsiy ma’lumot, parol yoki to‘lov ma’lumotlarini so‘ramang.' }] },
-        contents: [{ role: 'user', parts: [{ text: message.trim() }] }],
+        contents: [...(Array.isArray(req.body.history) ? req.body.history.slice(-8).filter(item => item && ['user','assistant'].includes(item.who) && typeof item.text === 'string' && item.text.length <= 5000).map(item => ({role:item.who==='assistant'?'model':'user',parts:[{text:item.text}]})) : []), { role: 'user', parts: [{ text: message.trim() }] }],
         generationConfig: { maxOutputTokens: 700, temperature: 0.3 }
       })
     });

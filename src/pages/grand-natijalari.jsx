@@ -54,9 +54,7 @@ export default function Page() {
               </path>
             </svg>
           </button>
-          <a className={"aloqa-tugma"} href={"https://t.me/mahorat_maktabi_namangan"} target={"_blank"} rel={"noopener"}>
-            {"Qabul"}
-          </a>
+          <button type="button" className={"aloqa-tugma"} data-apply="true">Ariza topshirish</button>
         </div>
       </nav>
     </div>
