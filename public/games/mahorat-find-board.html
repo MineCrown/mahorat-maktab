@@ -103,7 +103,7 @@ h1 span{display:inline-block;animation:letter .7s cubic-bezier(.3,1.6,.5,1) back
  #menu .logo.hero,#start>.logo{width:96px;height:112px;margin:0;filter:none}#menu h1{line-height:1.08}
  #bg,#bgf,.fx{opacity:.35}
  @media(max-height:650px){.screen.on,#start,#bye{padding-block:16px;gap:10px}#menu .logo.hero,#start>.logo{width:62px;height:72px}.btn,.ghost{padding:10px 20px}.screen h1{font-size:36px}}
- </style><style>.btn.ghost{background:#65420f;color:#fff9ed;border-color:#65420f}.btn.ghost:hover{background:#4e320a}</style><link rel="stylesheet" href="/games/menu-theme.css"></head>
+ </style><style>.btn.ghost{background:#65420f;color:#fff9ed;border-color:#65420f}.btn.ghost:hover{background:#4e320a}</style><link rel="stylesheet" href="/games/menu-theme.css"><style>.lives svg{background:#fffaf0;border-radius:7px;padding:2px;box-sizing:content-box;filter:none}.table svg{opacity:.65;width:44px;height:52px;background:#fffaf0;border-radius:10px;padding:4px}</style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <linearGradient id="cg" x1="0" x2="1"><stop offset="0" stop-color="#ffca2b"/><stop offset=".45" stop-color="#d6a30a"/><stop offset="1" stop-color="#9c7500"/></linearGradient>
@@ -182,8 +182,8 @@ const GAP=128,POS=[0,GAP,2*GAP];
 let level=1,score=0,best=0,order=[0,1,2],ballCup=0,busy=true,token=0,lives=3,over=false;
 try{best=+localStorage.getItem('mahorat-best')||0}catch(e){}
 $('best').textContent=best;
-const cupSVG=`<svg viewBox="0 0 104 150" aria-hidden="true"><polygon points="20,0 84,0 104,150 0,150" fill="url(#cg)"/><polygon points="26,6 40,6 28,144 12,144" fill="#ffffff" opacity=".16"/><polygon points="20,0 84,0 86,18 18,18" fill="#ffffff" opacity=".18"/><polygon points="3,132 101,132 104,150 0,150" fill="#ffe69c"/><svg x="34" y="46" width="36" height="48" viewBox="0 0 240 280" fill="#ffffff"><image href="/img/mahorat-logo-no-BG.png" width="240" height="280" preserveAspectRatio="xMidYMid meet"/></svg></svg>`;
-const ballSVG=`<svg viewBox="0 0 46 46"><circle cx="23" cy="23" r="23" fill="url(#bgr)"/><svg x="13" y="9" width="20" height="28" viewBox="0 0 240 280" fill="#ffbf00"><image href="/img/mahorat-logo-no-BG.png" width="240" height="280" preserveAspectRatio="xMidYMid meet"/></svg></svg>`;
+const cupSVG=`<svg viewBox="0 0 104 150" aria-hidden="true"><polygon points="20,0 84,0 104,150 0,150" fill="url(#cg)"/><polygon points="26,6 40,6 28,144 12,144" fill="#ffffff" opacity=".16"/><polygon points="20,0 84,0 86,18 18,18" fill="#ffffff" opacity=".18"/><polygon points="3,132 101,132 104,150 0,150" fill="#ffe69c"/><rect x="24" y="39" width="56" height="70" rx="12" fill="#fffdf5" stroke="#be8b27" stroke-width="1.5"/><svg x="27" y="43" width="50" height="62" viewBox="35 40 170 200" fill="#ffffff"><image href="/img/mahorat-logo-no-BG.png" width="240" height="280" preserveAspectRatio="xMidYMid meet"/></svg></svg>`;
+const ballSVG=`<svg viewBox="0 0 46 46"><circle cx="23" cy="23" r="23" fill="url(#bgr)"/><circle cx="23" cy="23" r="18" fill="#fffdf5"/><svg x="9" y="6" width="28" height="34" viewBox="35 40 170 200" fill="#ffbf00"><image href="/img/mahorat-logo-no-BG.png" width="240" height="280" preserveAspectRatio="xMidYMid meet"/></svg></svg>`;
 const stage=$('stage'),slots=[];
 stage.insertAdjacentHTML('afterbegin',`<div class="tglow"></div><div class="table"><svg viewBox="0 0 240 280" fill="#ffffff"><image href="/img/mahorat-logo-no-BG.png" width="240" height="280" preserveAspectRatio="xMidYMid meet"/></svg></div><div class="tedge"></div>`);
 for(let i=0;i<3;i++){const s=document.createElement('div');s.className='slot';s.innerHTML=`<div class="shadow"></div><div class="hop"><div class="ball">${ballSVG}</div><button class="cup" aria-label="Stakan ${i+1}">${cupSVG}</button></div>`;s.style.left=POS[i]+'px';stage.appendChild(s);slots.push(s)}
