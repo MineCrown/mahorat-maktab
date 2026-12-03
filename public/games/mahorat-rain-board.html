@@ -78,7 +78,7 @@ let W,H,dpr=0,R,k=1,sa=0,grad,ink='#55420b',S={};
 function logo(c,x,y,h,col){if(!schoolLogo.naturalWidth)return;const w=h*schoolLogo.naturalWidth/schoolLogo.naturalHeight;c.drawImage(schoolLogo,x-w/2,y-h/2,w,h)}
 function spr(w,h,f){const c=document.createElement('canvas');c.width=Math.ceil(w*R);c.height=Math.ceil(h*R);const g=c.getContext('2d');g.scale(R,R);f(g);return{c,w,h}}
 function rr(g,x,y,w,h,r,col){g.beginPath();g.roundRect(x,y,w,h,r);g.fillStyle=col;g.fill()}
-function badge(g,cx,cy,s){rr(g,cx-s/2,cy-s/2,s,s,s*.22,'#ffbf00');logo(g,cx,cy,s*.62,'#ffffff')}
+function badge(g,cx,cy,s){rr(g,cx-s/2,cy-s/2,s,s,s*.18,'#fffaf0');logo(g,cx,cy,s*.88,'#ffffff')}
 function build(){
   COLS.forEach(([c1,c2],i)=>S['book'+i]=spr(60,76,g=>{
     rr(g,5,5,55,71,4,'#f6f0de');g.strokeStyle='#e6dbb8';g.lineWidth=.7;g.beginPath();
@@ -92,7 +92,7 @@ function build(){
     g.fillStyle='rgba(255,255,255,.75)';pts.forEach(p=>{g.beginPath();g.arc(p[0],p[1],1.4,0,7);g.fill()});
     g.save();g.shadowColor='#ffdf7f';g.shadowBlur=10;rr(g,19,22,26,26,6,'#ffbf00');g.restore();
     g.strokeStyle='rgba(255,231,160,.95)';g.lineWidth=1.2;g.beginPath();g.roundRect(19,22,26,26,6);g.stroke();
-    logo(g,32,35,16,'#ffffff');
+    badge(g,32,35,30);
   }));
   S.notebook=spr(52,68,g=>{rr(g,0,0,52,68,4,'#e6dbb8');rr(g,1.5,1.5,49,65,3,'#ffffff');rr(g,9,0,1.5,68,0,'#f3a0a0');
     for(let y=44;y<64;y+=8)rr(g,13,y,34,1.4,0,'#eee5c9');badge(g,31,24,26);
@@ -116,7 +116,7 @@ function build(){
     g.beginPath();g.roundRect(37,52,12,16,2);g.stroke();g.fillRect(39,56,8,1);g.fillRect(39,59,6,1);g.fillRect(39,62,7,1);
     g.save();g.shadowColor='rgba(0,0,0,.35)';g.shadowBlur=5;rr(g,19,22,26,26,6,'#ffbf00');g.restore();
     g.strokeStyle='rgba(255,255,255,.9)';g.lineWidth=1.1;g.beginPath();g.roundRect(19,22,26,26,6);g.stroke();
-    logo(g,32,35,16,'#ffffff');
+    badge(g,32,35,30);
   });
   S.book5=spr(60,76,g=>{
     rr(g,5,5,55,71,4,'#efe2c0');
@@ -135,7 +135,7 @@ function build(){
     g.beginPath();g.moveTo(32,55);g.lineTo(32,64);g.moveTo(32,58);g.quadraticCurveTo(26,56,22,59);g.moveTo(32,58);g.quadraticCurveTo(38,56,42,59);g.stroke();
     g.save();g.shadowColor='rgba(0,0,0,.4)';g.shadowBlur=4;rr(g,20,23,24,24,5,'#ffbf00');g.restore();
     g.strokeStyle='rgba(255,255,255,.9)';g.lineWidth=1;g.beginPath();g.roundRect(20,23,24,24,5);g.stroke();
-    logo(g,32,35,15,'#ffffff');
+    badge(g,32,35,30);
   });
   S.rare=spr(84,108,g=>{
     const c=document.createElement('canvas');c.width=36;c.height=48;const p=c.getContext('2d');
@@ -151,13 +151,13 @@ function build(){
     [[7,3],[29,3],[7,39],[29,39]].forEach(q=>px(q[0],q[1],2,2,G));
     px(17,8,5,1,G);px(18,9,3,1,G2);
     px(13,16,12,12,'#ffe38f');px(14,17,10,10,'#ffc61b');
-    for(let r=0;r<4;r++)px(15+r,18+r,8-2*r,1,'#ffffff');
-    for(let r=4;r<8;r++){px(15+r-4,18+r,2,1,'#ffffff');px(21-(r-4),18+r,2,1,'#ffffff')}
+    
+    
     [[11,10],[12,12],[11,14],[27,10],[26,12],[27,14],[11,30],[12,32],[11,34],[27,30],[26,32],[27,34]].forEach(q=>px(q[0],q[1],1,1,B));
     px(19,31,1,8,G);px(15,32,4,1,G);px(14,33,3,1,G);px(20,32,4,1,G);px(22,33,3,1,G);px(18,34,1,1,G2);px(20,36,1,1,G2);
     const gg=g.createRadialGradient(42,54,18,42,54,56);gg.addColorStop(0,'rgba(255,214,102,.6)');gg.addColorStop(1,'rgba(255,214,102,0)');
     g.fillStyle=gg;g.fillRect(0,0,84,108);
-    g.imageSmoothingEnabled=false;g.drawImage(c,6,6,72,96);
+    g.imageSmoothingEnabled=false;g.drawImage(c,6,6,72,96);g.imageSmoothingEnabled=true;badge(g,44,52,30);
   });
 
   /* Спрайты ловушек (телефон, телевизор, компьютер) */
@@ -250,7 +250,7 @@ function build(){
 function fit(){
   W=innerWidth;H=innerHeight;const d=Math.min(devicePixelRatio||1,2);
   cv.width=W*d|0;cv.height=H*d|0;
-  if(d!==dpr){dpr=d;R=d*1.2;build()}
+  if(d!==dpr){dpr=d;R=Math.max(2,d);build()}
   k=Math.min(1.2,Math.max(.75,Math.min(W,H)/600));
   const cs=getComputedStyle(root);sa=parseFloat(cs.paddingTop)||0;ink=cs.getPropertyValue('--ink').trim();
   ctx.setTransform(dpr,0,0,dpr,0,0);grad=ctx.createLinearGradient(0,0,0,H);grad.addColorStop(0,cs.getPropertyValue('--bg1').trim());grad.addColorStop(1,cs.getPropertyValue('--bg2').trim());
