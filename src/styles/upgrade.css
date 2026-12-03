@@ -62,3 +62,12 @@ html[data-mavzu='tungi'] .qahramon .qahramon-badge,html[data-mavzu='tungi'] .mav
 .narx-grant-boshi h2{margin:18px 0 0;font-size:clamp(28px,2.8vw,42px);line-height:1.2;text-wrap:balance}
 .narx-grant-boshi>p{max-width:60ch;margin:0;font-size:clamp(17px,1.3vw,20px);line-height:1.75}
 @media(max-width:840px){.education-hero .ichki-qahramon-panjarasi,.narx-grant-boshi{grid-template-columns:minmax(0,1fr)!important;gap:28px}.education-hero h1{margin-bottom:18px}.education-hero .ichki-qahramon-rasm img{border-radius:20px}.narx-grant-boshi{text-align:left}}
+
+/* Keep inner-page copy away from the adjacent photograph. */
+.ichki-qahramon:not(.education-hero) .ichki-qahramon-panjarasi{gap:clamp(32px,4vw,64px);align-items:center}
+.ichki-qahramon-matn,.ichki-qahramon-rasm{min-width:0}
+.ichki-qahramon:not(.education-hero) h1{font-size:clamp(30px,3.1vw,46px);line-height:1.16;letter-spacing:-.035em;margin-bottom:24px;overflow-wrap:break-word;text-wrap:balance}
+.ichki-qahramon:not(.education-hero) .ichki-qahramon-matn>p{max-width:58ch;margin:0;font-size:clamp(17px,1.3vw,20px);line-height:1.75;overflow-wrap:break-word}
+.ichki-qahramon-rasm img{max-width:100%}
+@media(min-width:1281px){.ichki-qahramon:not(.education-hero) .ichki-qahramon-panjarasi{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:840px){.ichki-qahramon:not(.education-hero) .ichki-qahramon-panjarasi{grid-template-columns:minmax(0,1fr)!important;gap:28px}.ichki-qahramon:not(.education-hero) h1{margin-bottom:18px}}
