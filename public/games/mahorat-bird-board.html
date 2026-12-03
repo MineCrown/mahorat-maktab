@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>MAHORAT BIRD</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#2a2107;font-family:Arial,Helvetica,sans-serif}
+body{display:flex;align-items:center;justify-content:center}
+#game{position:relative;width:100vw;height:100vh;overflow:hidden;background:#ffdc74;user-select:none;touch-action:none}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.screen{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;pointer-events:auto}
+.hidden{display:none!important}
+#menu{padding-top:min(11vh,90px);background:linear-gradient(180deg,rgba(245,186,8,.08),rgba(195,147,4,.12))}
+.logoMark{width:150px;height:150px;object-fit:contain;margin-bottom:8px;filter:drop-shadow(0 10px 22px rgba(0,0,0,.16))}#menu .logoMark{width:170px;height:170px}.quitLogo{width:150px;height:150px;margin-bottom:10px}
+.title{font-size:clamp(48px,8vw,86px);font-weight:1000;letter-spacing:.08em;color:#ffffff;text-shadow:0 8px 0 rgba(195,147,4,.18);margin:0}
+.subtitle{font-size:clamp(11px,1.5vw,16px);letter-spacing:.35em;color:#fffaea;font-weight:800;margin:5px 0 30px}
+.buttons{display:flex;flex-direction:column;gap:13px;width:min(330px,76vw)}
+button{border:0;cursor:pointer;font:900 clamp(16px,2vw,21px) Arial;letter-spacing:.08em;height:58px;border-radius:13px;transition:transform .12s,box-shadow .12s,background .12s}
+.primary{background:#ffffff;color:#f5ba08;box-shadow:0 10px 0 rgba(195,147,4,.2),0 15px 30px rgba(120,90,0,.16)}
+.primary:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 13px 0 rgba(195,147,4,.2),0 20px 35px rgba(120,90,0,.2)}
+.secondary{background:rgba(255,255,255,.12);color:#ffffff;border:2px solid rgba(255,255,255,.8);box-shadow:0 10px 25px rgba(120,90,0,.12)}
+.secondary:hover{background:rgba(255,255,255,.2);transform:translateY(-2px)}
+.hint{position:absolute;bottom:4.5vh;color:#fffaea;font-size:12px;font-weight:800;letter-spacing:.2em;opacity:.9}
+#how,#gameover{background:rgba(60,46,2,.34);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);justify-content:center}
+.panel{width:min(560px,88vw);padding:34px 34px 28px;background:#ffffff;border-radius:20px;box-shadow:0 25px 70px rgba(100,75,0,.35);text-align:center;color:#42340b}
+.panel h2{margin:0 0 22px;color:#c39304;font-size:34px}
+.panel p{line-height:1.7;font-size:17px;margin:8px 0 22px}
+.panel .buttons{width:min(270px,70vw);margin:auto}
+#score{display:none;position:absolute;top:5vh;left:0;right:0;text-align:center;color:#ffffff;font-size:clamp(42px,7vw,72px);font-weight:1000;text-shadow:0 5px 0 rgba(195,147,4,.22);z-index:4}
+#pause{position:absolute;right:18px;top:18px;z-index:5;width:46px;height:46px;border-radius:12px;background:rgba(255,255,255,.2);color:#ffffff;font-size:18px;display:none}
+.panel .secondary{background:#f5ba08;color:#ffffff;border:0;box-shadow:0 9px 0 #c39304}
+#milestone{position:absolute;left:50%;bottom:-90px;transform:translateX(-50%);z-index:8;color:#ffffff;background:rgba(195,147,4,.94);border:2px solid rgba(255,255,255,.9);padding:12px 28px;border-radius:16px;font-size:clamp(14px,2vw,21px);font-weight:1000;letter-spacing:.1em;box-shadow:0 12px 30px rgba(120,90,0,.25);white-space:nowrap;transition:bottom .18s ease-out}
+#milestone.show{bottom:28px}
+@media(max-height:560px){.logoMark{width:82px;height:82px}.subtitle{margin-bottom:14px}.buttons{gap:8px}button{height:48px}.hint{bottom:2vh}}
+</style>
+<style>html,body{max-width:100%;overflow-x:clip}button:focus-visible{outline:3px solid #ffe083;outline-offset:4px}.mahorat-game-credit{position:fixed;bottom:6px;left:50%;transform:translateX(-50%);z-index:9999;max-width:90%;white-space:nowrap;font:11px/1.5 system-ui,sans-serif;color:#ffffff;background:#6d5307c9;padding:4px 11px;border-radius:99px;pointer-events:none}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}@media(max-width:767px){body{background-attachment:scroll}.mahorat-game-credit{font-size:10px}.chip{backdrop-filter:none}canvas{touch-action:manipulation}}</style><style>@media(max-width:480px){.title{font-size:clamp(32px,9vw,43px);letter-spacing:.04em}}@media(max-height:560px){#menu{padding-top:12px}#menu .logoMark{width:82px;height:82px}.title{font-size:36px}.subtitle{margin-bottom:10px}.buttons{gap:8px}button{height:42px}.hint{bottom:24px}}</style><style data-mahorat-theme>
+ body{color:#39280d}h1,h2,.title,.ttl,.sub,.subtitle,.best,.hint{color:#39280d;text-shadow:none}.mahorat-game-credit{background:#4c320de6;color:#fff9e9}
+ #menu,#start,#bye,.m,.h,.x{box-sizing:border-box}button:focus-visible{outline:3px solid #713e09;outline-offset:4px}
+ .btn,.ghost,.primary,.secondary{background:#fff9e9;color:#452e0e;border:1px solid #8b5b2640;box-shadow:0 5px 0 #bb831f40;max-width:calc(100vw - 32px)}
+ .btn:hover,.ghost:hover,.primary:hover,.secondary:hover{background:#fff;box-shadow:0 7px 0 #bb831f40}
+ .langs button{color:#452e0e}.langs button.on{background:#51340f;color:white}#mahorat{color:#39280d}#mahorat .btn{color:#39280d;background:#fff7df}#mahorat .how{background:#fff7df;color:#39280d}
+ #menu .logo.hero,#start>.logo{width:96px;height:112px;margin:0;filter:none}#menu h1{line-height:1.08}
+ #bg,#bgf,.fx{opacity:.35}
+ @media(max-height:650px){.screen.on,#start,#bye{padding-block:16px;gap:10px}#menu .logo.hero,#start>.logo{width:62px;height:72px}.btn,.ghost{padding:10px 20px}.screen h1{font-size:36px}}
+ </style><style>#menu{justify-content:center;gap:12px;padding:20px 16px 36px;overflow-y:auto}#menu .logoMark{width:105px;height:110px;margin:0}.title{font-size:clamp(30px,6vw,66px);letter-spacing:.02em;text-align:center}.subtitle{font-size:11px;letter-spacing:.15em;margin:0 0 10px}.hint{position:static;margin-top:14px;font-size:10px;text-align:center}.buttons{gap:12px}.panel .secondary{background:#573a11;color:#fff}.panel h2{color:#573a11}#score{color:#4d3210;text-shadow:0 2px 0 #fff8}#pause{background:#fff8;color:#4d3210}@media(max-height:600px){#menu{gap:6px;padding:12px 12px 28px}#menu .logoMark{width:58px;height:64px}.title{font-size:28px}.subtitle{margin:0}.buttons{gap:8px}button{height:40px}.hint{margin-top:4px}}</style><style>.btn.ghost{background:#65420f;color:#fff9ed;border-color:#65420f}.btn.ghost:hover{background:#4e320a}</style></head>
+<body>
+<div id="game">
+<canvas id="c"></canvas>
+<div id="menu" class="screen">
+<img class="logoMark" src="/img/mahorat-logo-no-BG.png">
+<h1 class="title">MAHORAT BIRD</h1>
+<div class="subtitle">UCHING • TO‘SIQLARDAN O‘TING</div>
+<div class="buttons">
+<button class="primary" id="play">O‘YNASH</button>
+<button class="secondary" id="howBtn">QANDAY O‘YNALADI</button>
+<button class="secondary" id="quit">CHIQISH</button>
+</div>
+<div class="hint">BOSING YOKI PROBEL • UCHISH</div>
+</div>
+
+<div id="how" class="screen hidden"><div class="panel">
+<h2>HOW TO PLAY</h2>
+<p><b>SPACE</b> or <b>LEFT CLICK</b> to flap.<br>
+Fly through the gaps between the pipes.<br>
+Each pipe you pass gives <b>+1</b> point.<br>
+Don't hit a pipe or the ground!</p>
+<div class="buttons"><button class="primary" id="back">ORQAGA</button></div>
+</div></div>
+
+<div id="gameover" class="screen hidden"><div class="panel">
+<h2>O‘YIN TUGADI</h2><div class="scores" id="scoreText"></div>
+<div class="buttons">
+<button class="primary" id="again">QAYTA O‘YNASH</button>
+<button class="secondary" id="menuBtn">ASOSIY MENYU</button>
+</div></div></div>
+
+<div id="quitScreen" class="screen hidden" style="justify-content:center;background:rgba(245,186,8,.97);color:#ffffff;text-align:center">
+<div class="panel" style="background:transparent;box-shadow:none;color:#ffffff">
+<img class="logoMark quitLogo" src="/img/mahorat-logo-no-BG.png" style="filter:none">
+<h2 style="color:#ffffff;font-size:clamp(32px,5vw,54px);margin-bottom:10px">THANK YOU FOR PLAYING</h2>
+<p style="font-size:20px;margin-bottom:25px;color:#fffaea">See you next time!</p>
+<div class="buttons"><button class="primary" id="quitBack">BACK TO GAME</button></div>
+</div></div>
+<div id="score">0</div>
+<div id="milestone"></div>
+<button id="pause">Ⅱ</button>
+</div>
+
+<script>
+"use strict";
+const canvas=document.getElementById("c"),ctx=canvas.getContext("2d",{alpha:false});
+let W=innerWidth,H=innerHeight,DPR=Math.min(devicePixelRatio||1,innerWidth<768?1:1.5);
+function resize(){W=innerWidth;H=innerHeight;DPR=Math.min(devicePixelRatio||1,innerWidth<768?1:1.5);canvas.width=W*DPR;canvas.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0)}
+addEventListener("resize",resize);resize();
+
+const BLUE="#f5ba08",DEEP="#c39304",WHITE="#ffffff",logo=new Image(),pipeLogoImage=new Image(),birdSprite=new Image();
+logo.src="/img/mahorat-logo-no-BG.png";
+pipeLogoImage.src="/img/mahorat-logo-no-BG.png";
+
+let state="menu",last=performance.now(),bird=null,pipes=[],particles=[],clouds=[],score=0,best=Number(localStorage.blueFlightBest||0),spawn=0,paused=false;
+const milestoneScores=[15,23,29,33,38,45,53,60,68,77,87,98,110,125,140];
+let milestoneShown=new Set(),milestoneTimer=null;
+const menu=document.getElementById("menu"),how=document.getElementById("how"),over=document.getElementById("gameover"),quitScreen=document.getElementById("quitScreen"),scoreEl=document.getElementById("score"),pauseBtn=document.getElementById("pause"),milestoneEl=document.getElementById("milestone");
+function show(x){x.classList.remove("hidden")} function hide(x){x.classList.add("hidden")}
+function scale(){return Math.max(.72,Math.min(1.18,W/1100))}
+for(let i=0;i<9;i++)clouds.push({x:Math.random()*W,y:50+Math.random()*H*.55,s:.55+Math.random()*1.15,phase:Math.random()*Math.PI*2,drift:.65+Math.random()*.7});
+
+let ac=null,master=null;
+function audio(){if(ac)return;ac=new(window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=.14;master.connect(ac.destination)}
+function tone(f,d,t="sine",g=.05){if(!ac)return;let o=ac.createOscillator(),v=ac.createGain();o.type=t;o.frequency.value=f;v.gain.setValueAtTime(g,ac.currentTime);v.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(v);v.connect(master);o.start();o.stop(ac.currentTime+d+.02)}
+function flapSound(){tone(300,.08,"square",.04);tone(510,.07,"sine",.025)}
+function pointSound(){tone(680,.1,"triangle",.06);tone(920,.14,"triangle",.04)}
+function hitSound(){tone(120,.25,"sawtooth",.08);tone(70,.3,"square",.05)}
+
+function showQuit(){state="quit";hide(menu);hide(how);hide(over);pauseBtn.style.display="none";scoreEl.style.display="none";hideMilestone();show(quitScreen)}
+function announceMilestone(n){milestoneEl.textContent="⚠ INCOMING — "+n;milestoneEl.classList.add("show");clearTimeout(milestoneTimer);milestoneTimer=setTimeout(()=>milestoneEl.classList.remove("show"),1050);tone(520,.08,"triangle",.06);tone(740,.1,"triangle",.05);tone(1040,.16,"triangle",.04)}
+function hideMilestone(){clearTimeout(milestoneTimer);milestoneEl.classList.remove("show")}
+function startGame(){
+ audio();if(ac.state==="suspended")ac.resume();
+ hide(menu);hide(how);hide(over);hide(quitScreen);pauseBtn.style.display="block";scoreEl.style.display="block";
+ const s=scale();bird={x:W*.25,y:H*.48,vy:0,r:24*s,rot:0};
+ pipes=[];particles=[];score=0;spawn=.45;paused=false;scoreEl.textContent="0";state="game";
+}
+function mainMenu(){state="menu";hide(over);hide(how);hide(quitScreen);pauseBtn.style.display="none";scoreEl.style.display="none";hideMilestone();show(menu)}
+document.getElementById("play").onclick=startGame;
+document.getElementById("howBtn").onclick=()=>{hide(menu);show(how);state="how"};
+document.getElementById("back").onclick=mainMenu;
+document.getElementById("again").onclick=startGame;
+document.getElementById("menuBtn").onclick=mainMenu;
+document.getElementById("quit").onclick=showQuit;
+document.getElementById("quitBack").onclick=mainMenu;
+
+function flap(){
+ if(state!=="game"||paused)return;
+ audio();if(ac.state==="suspended")ac.resume();
+ bird.vy=-Math.max(360,Math.min(470,H*.78));bird.rot=-.45;flapSound();
+ for(let i=0;i<5;i++)particles.push({x:bird.x-20,y:bird.y+10,vx:-80-Math.random()*80,vy:(Math.random()-.5)*100,life:.35,r:2+Math.random()*3});
+}
+addEventListener("keydown",e=>{if(e.code==="Space"){e.preventDefault();flap()}if(e.code==="Escape"&&state==="how")mainMenu();if(e.code==="KeyP"&&state==="game")pauseBtn.click()});
+canvas.addEventListener("pointerdown",flap);
+pauseBtn.onclick=()=>{paused=!paused;pauseBtn.textContent=paused?"▶":"Ⅱ"};
+
+function spawnPipe(forceFast=false){
+ const s=scale(),gap=Math.max(145*s,Math.min(190*s,H*.32)),minY=100*s+gap/2,maxY=H-70-gap/2;
+ const moving=score>=20 && Math.random()<0.24;
+ const baseY=minY+Math.random()*(maxY-minY);
+ pipes.push({x:W+80,gapY:baseY,baseY,gap,w:76*s,passed:false,fast:forceFast,moving,moveT:Math.random()*Math.PI*2,moveAmp:moving?Math.min(42*s,(maxY-minY)*.22):0});
+}
+function endGame(){
+ if(state!=="game")return;state="dead";pauseBtn.style.display="none";scoreEl.style.display="none";hideMilestone();hitSound();
+ best=Math.max(best,score);localStorage.blueFlightBest=best;
+ document.getElementById("scoreText").textContent=`SCORE  ${score}   •   BEST  ${best}`;
+ setTimeout(()=>show(over),280);
+}
+function update(dt){
+ if(state!=="game"||paused)return;
+ const s=scale();bird.vy+=1250*s*dt;bird.y+=bird.vy*dt;bird.rot=Math.min(.95,bird.rot+.9*dt);
+ spawn-=dt;if(spawn<=0){spawnPipe();spawn=1.45}
+ const speed=250*s;
+ for(const p of pipes){p.x-=speed*(p.fast?1.18:1)*dt;if(p.moving){p.moveT+=dt*1.65;p.gapY=p.baseY+Math.sin(p.moveT)*p.moveAmp;}if(!p.passed&&p.x+p.w<bird.x){p.passed=true;score++;scoreEl.textContent=score;pointSound();
+ for(let i=0;i<8;i++)particles.push({x:bird.x,y:bird.y,vx:30+Math.random()*80,vy:(Math.random()-.5)*160,life:.5,r:2+Math.random()*2});
+if(milestoneScores.includes(score)&&!milestoneShown.has(score)){milestoneShown.add(score);announceMilestone(score)}}}
+ pipes=pipes.filter(p=>p.x>-130);
+ for(const p of pipes){if(bird.x+bird.r*.75>p.x&&bird.x-bird.r*.75<p.x+p.w&&(bird.y-bird.r*.7<p.gapY-p.gap/2||bird.y+bird.r*.7>p.gapY+p.gap/2))endGame()}
+ if(bird.y-bird.r<0||bird.y+bird.r>H-38)endGame();
+ for(const q of particles){q.x+=q.vx*dt;q.y+=q.vy*dt;q.vy+=100*dt;q.life-=dt}
+ particles=particles.filter(q=>q.life>0);
+ for(const c of clouds){c.x-=12*c.s*c.drift*dt;c.phase+=dt*(.55+c.s*.18);if(c.x<-150*c.s)c.x=W+90}
+}
+function drawCloud(x,y,s){
+ // A softly layered, rounded blue cloud with a subtle pixel-game feel.
+ const bob=Math.sin((performance.now()/1000)*.9+s*2)*2.2*s;
+ y+=bob;
+ ctx.save();
+ ctx.shadowColor="rgba(190,145,10,.12)";ctx.shadowBlur=8*s;ctx.shadowOffsetY=3*s;
+ const grad=ctx.createLinearGradient(x,y-34*s,x,y+28*s);
+ grad.addColorStop(0,"#ffefbd");grad.addColorStop(.48,"#ffe28b");grad.addColorStop(1,"#ffd966");
+ ctx.fillStyle=grad;ctx.beginPath();
+ ctx.arc(x+24*s,y+1*s,22*s,0,Math.PI*2);
+ ctx.arc(x+47*s,y-14*s,29*s,0,Math.PI*2);
+ ctx.arc(x+75*s,y-5*s,24*s,0,Math.PI*2);
+ ctx.arc(x+94*s,y+4*s,17*s,0,Math.PI*2);
+ ctx.closePath();ctx.fill();ctx.restore();
+ // Small glossy highlight keeps the clouds soft without hiding their logo.
+ ctx.fillStyle="rgba(255,255,255,.24)";ctx.beginPath();
+ ctx.ellipse(x+46*s,y-27*s,17*s,5*s,-.12,0,Math.PI*2);ctx.fill();
+
+}
+function birdDraw(){
+ const b=bird;ctx.save();ctx.translate(b.x,b.y);ctx.rotate(b.rot);const w=b.r*3.15,h=b.r*2.02;
+ ctx.fillStyle='#ff9b36';ctx.beginPath();ctx.ellipse(0,0,w*.46,h*.48,0,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle='#fff5dd';ctx.beginPath();ctx.ellipse(-w*.08,h*.08,w*.23,h*.36,0,0,Math.PI*2);ctx.fill();
+ if(logo.complete&&logo.naturalWidth)ctx.drawImage(logo,-w*.24,-h*.24,w*.32,h*.6);
+ ctx.fillStyle='#ffffff';ctx.beginPath();ctx.arc(w*.25,-h*.18,h*.16,0,Math.PI*2);ctx.fill();ctx.fillStyle='#382f15';ctx.beginPath();ctx.arc(w*.29,-h*.18,h*.07,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle='#e76013';ctx.beginPath();ctx.moveTo(w*.43,-h*.03);ctx.lineTo(w*.65,h*.08);ctx.lineTo(w*.42,h*.2);ctx.fill();ctx.restore();
+}
+function drawPipe(p){
+ const topH=p.gapY-p.gap/2,bottomY=p.gapY+p.gap/2;
+ let g=ctx.createLinearGradient(p.x,0,p.x+p.w,0);
+ g.addColorStop(0,"#bd8f03");g.addColorStop(.28,"#ffc415");g.addColorStop(.55,"#ffd966");g.addColorStop(.78,"#eeb50b");g.addColorStop(1,"#a77e03");
+ ctx.fillStyle=g;ctx.fillRect(p.x,0,p.w,topH);ctx.fillRect(p.x,bottomY,p.w,H-bottomY-38);
+ let cap=ctx.createLinearGradient(p.x-8,0,p.x+p.w+8,0);
+ cap.addColorStop(0,"#9e7703");cap.addColorStop(.3,"#f5bb0e");cap.addColorStop(.55,"#ffe28b");cap.addColorStop(.8,"#e0ab0b");cap.addColorStop(1,"#8e6b03");
+ ctx.fillStyle=cap;
+ roundRect(p.x-8,topH-24,p.w+16,24,6);ctx.fill();
+ roundRect(p.x-8,bottomY,p.w+16,24,6);ctx.fill();
+ ctx.fillStyle="rgba(255,255,255,.25)";ctx.fillRect(p.x+8,0,13,topH);ctx.fillRect(p.x+8,bottomY,13,H-bottomY-38);
+ // Large, crisp white logo directly on the pipe — no badge or background.
+ // Use a tightly cropped copy of the exact supplied mark so it reads clearly.
+ const markW=Math.min(58,p.w*.78), markH=markW*1.22;
+ const topSectionH=topH-24, bottomSectionH=H-bottomY-62;
+ function pipeLogo(y){
+  if(pipeLogoImage.complete&&pipeLogoImage.naturalWidth){
+    const lx=p.x+(p.w-markW)/2;
+    ctx.save();
+    // Crisp white mark with a restrained blue shadow, matching the bird-wing logo.
+    ctx.globalAlpha=1;
+    ctx.shadowColor="rgba(105,79,0,.42)";ctx.shadowBlur=2.2;ctx.shadowOffsetY=1;
+    ctx.drawImage(pipeLogoImage,lx,y,markW,markH);
+    ctx.restore();
+  }
+}
+ if(topSectionH>markH+18)pipeLogo((topSectionH-markH)/2);
+ if(bottomSectionH>markH+18)pipeLogo(bottomY+24+(bottomSectionH-markH)/2);
+}
+function roundRect(x,y,w,h,r){
+ r=Math.min(r,w/2,h/2);ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();
+}
+function render(){
+ let g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,"#ffd455");g.addColorStop(1,"#ffe9a7");ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ clouds.forEach(c=>drawCloud(c.x,c.y,c.s));
+ if(state==="game"||state==="dead"){
+   for(const p of pipes)drawPipe(p);
+   ctx.fillStyle="#c39304";ctx.fillRect(0,H-38,W,38);
+   ctx.fillStyle="#ffffff";ctx.fillRect(0,H-42,W,4);
+   ctx.fillStyle="rgba(0,0,0,.10)";
+   for(let px=0;px<W;px+=24){ctx.fillRect(px,H-31,12,6);ctx.fillRect(px+12,H-19,12,6)}
+   ctx.fillStyle="rgba(255,255,255,.08)";
+   for(let px=6;px<W;px+=24){ctx.fillRect(px,H-37,7,3)}
+   if(bird)birdDraw();
+   for(const q of particles){ctx.globalAlpha=Math.max(0,q.life*2);ctx.fillStyle="#ffffff";ctx.beginPath();ctx.arc(q.x,q.y,q.r,0,7);ctx.fill();ctx.globalAlpha=1}
+ }
+}
+function loop(now){const dt=Math.min(.033,(now-last)/1000);last=now;update(dt);render();requestAnimationFrame(loop)}
+scoreEl.style.display="none";
+requestAnimationFrame(loop);
+</script>
+<div class="mahorat-game-credit">Made by Mukhammad Ali</div><script>(()=>{addEventListener('message',e=>{if(e.source!==parent||e.origin!==location.origin)return;const d=e.data;if(d?.type==='mahorat-rain:theme')document.documentElement.dataset.siteTheme=d.theme==='dark'?'dark':'light';if(d?.type==='mahorat-rain:language'&&['uz','ru','en'].includes(d.locale)){}});parent.postMessage({type:'mahorat-rain:ready'},location.origin)})();</script><script data-mahorat-exit-bridge>(()=>{document.addEventListener('click',e=>{if(!(e.target instanceof Element)||!e.target.closest("#quit"))return;if(parent!==window)parent.postMessage({type:'mahorat-game:exit'},location.origin);});})();</script></body>
+</html>

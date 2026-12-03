@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mahorat Word Game</title>
+<style>
+#mahorat{--blue:#ffbf00;--ink:#664f0a;--paper:#fbf6e9;--ok:#1c9c5a;--bad:#e5484d;position:relative;width:100%;min-height:100vh;overflow:hidden;box-sizing:border-box;color:#ffffff;
+font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;--pc:#fbf6e9;background:#ffbf00;-webkit-tap-highlight-color:transparent}
+#mahorat *{box-sizing:border-box}
+#mahorat button{font:inherit;cursor:pointer;border:0;color:inherit}
+#mahorat button:focus-visible{outline:3px solid #ffffff;outline-offset:3px}
+.fx{position:absolute;inset:0;pointer-events:none;z-index:0}.fx svg{position:absolute;height:auto;fill:#ffffff;opacity:.1}
+.bg-screen{position:relative;z-index:1;display:none;min-height:100vh;padding:20px 16px;flex-direction:column;align-items:center}
+#mahorat[data-s=menu] .m,#mahorat[data-s=game] .g,#mahorat[data-s=win] .w,#mahorat[data-s=how] .h,#mahorat[data-s=exit] .x{display:flex}
+.m,.w,.h,.x{justify-content:center;text-align:center;gap:14px}
+.logo{width:84px;height:auto;filter:drop-shadow(0 8px 14px rgba(90,68,0,.35))}
+.ttl{margin:4px 0 0;font-size:clamp(34px,7vw,60px);line-height:1;font-weight:900;letter-spacing:-.02em}
+.sub{margin:0 0 10px;opacity:.9;font-size:16px;max-width:360px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-width:250px;padding:15px 26px;border-radius:16px;font-weight:800;font-size:18px;
+background:rgba(80,60,0,.4);color:#ffffff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.45);transition:transform .12s}
+.btn:active{transform:translateY(3px)}
+.btn.pri{padding:19px 34px;font-size:24px;min-width:270px;background:linear-gradient(#ffe066,#ffb800);color:var(--ink);box-shadow:0 6px 0 #b97f00,0 12px 22px rgba(70,53,0,.4)}
+.btn.pri:active{box-shadow:0 2px 0 #b97f00}
+.btn svg{width:16px;fill:currentColor}
+.best{font-size:15px;opacity:.9;margin-top:6px}
+.how{max-width:440px;line-height:1.5;font-size:17px;text-align:left;background:rgba(90,68,0,.3);padding:18px 22px 18px 40px;border-radius:16px}
+.how li{margin:8px 0}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;width:100%;max-width:980px;margin-bottom:12px}
+.bar b{font-size:20px;display:flex;align-items:center;gap:8px}.bar b svg{width:18px}
+.stat{font-weight:700;font-size:15px;background:rgba(90,68,0,.3);padding:7px 12px;border-radius:99px;white-space:nowrap}
+.grp{display:flex;gap:6px}
+.sm{padding:8px 14px;font-size:14px;border-radius:99px;background:rgba(80,60,0,.4);font-weight:700}
+.top{width:100%;max-width:980px;padding-top:8px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px 12px}
+.slot .u{font-size:21px;font-weight:800;text-align:center}
+.slot{--pc:var(--paper);position:relative;display:flex;flex-direction:column;color:var(--ink);filter:drop-shadow(0 4px 4px rgba(40,30,0,.4))}
+.slot::before{content:"";position:absolute;z-index:2;top:-8px;left:50%;width:56px;height:18px;margin-left:-28px;background:rgba(255,224,102,.8);transform:rotate(-3deg)}
+.slot:nth-child(odd){transform:rotate(-.8deg)}.slot:nth-child(even){transform:rotate(.7deg)}
+.sh{position:relative;z-index:1;text-align:center;padding:22px 10px;background:linear-gradient(transparent 27px,rgba(255,191,0,.14) 28px) var(--pc);background-size:100% 28px;clip-path:polygon(0 0,100% 0,100% calc(100% - 4px),96% calc(100% - 6px),88% calc(100% - 3px),80% calc(100% - 8px),72% calc(100% - 1px),64% calc(100% - 4px),56% calc(100% - 9px),48% calc(100% - 2px),40% calc(100% - 7px),32% 100%,24% calc(100% - 3px),16% calc(100% - 8px),8% calc(100% - 2px),0 calc(100% - 6px))}
+.ans{margin-top:-11px;min-height:66px;background:rgba(102,79,10,.22);clip-path:polygon(0 4px,8% 8px,16% 2px,24% 7px,32% 10px,40% 3px,48% 8px,56% 1px,64% 6px,72% 9px,80% 2px,88% 7px,96% 4px,100% 6px,100% 100%,0 100%)}
+.ans:has(.cw){background:none}
+.slot.hov{--pc:#fff8e3}
+.slot.chk{--pc:#ffffff;filter:drop-shadow(0 0 10px rgba(255,255,255,.95)) drop-shadow(0 4px 4px rgba(40,30,0,.4))}
+.slot.ok{--pc:#8ff0b8;filter:drop-shadow(0 0 12px rgba(60,255,140,1)) drop-shadow(0 4px 4px rgba(40,30,0,.4))}
+.slot.bad{--pc:#ff9a9e;filter:drop-shadow(0 0 12px rgba(255,70,80,1)) drop-shadow(0 4px 4px rgba(40,30,0,.4))}
+.cw.in{filter:none}.cw.in .paper{background-color:var(--pc);padding:24px 8px 17px;clip-path:polygon(0 4px,8% 8px,16% 2px,24% 7px,32% 10px,40% 3px,48% 8px,56% 1px,64% 6px,72% 9px,80% 2px,88% 7px,96% 4px,100% 6px,100% calc(100% - 3px),90% 100%,75% calc(100% - 4px),58% 100%,40% calc(100% - 3px),22% 100%,8% calc(100% - 4px),0 calc(100% - 1px))}
+.act{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:16px}
+.say{margin:0;min-height:20px;font-weight:700;font-size:15px;text-align:center}
+.desk{width:100%;max-width:980px;margin-top:14px;padding:16px 12px 20px;border-radius:22px 22px 0 0;flex:1;background:linear-gradient(#9e7700,#785a00);box-shadow:inset 0 3px 0 rgba(255,255,255,.18)}
+.hint{margin:0 0 10px;text-align:center;font-size:14px;opacity:.8}
+.cards{position:relative}
+.cw{position:absolute;left:0;top:0;width:148px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;filter:drop-shadow(0 4px 3px rgba(40,30,0,.45));will-change:transform}
+.cw.fly{transition:transform .55s cubic-bezier(.2,.8,.2,1)}
+.cw.in{position:static;width:100%}
+.cw.drag{position:fixed;z-index:60;cursor:grabbing;transform:scale(1.07) rotate(-2deg)!important;filter:drop-shadow(0 12px 10px rgba(40,30,0,.5))}
+.paper{display:block;padding:18px 8px;text-align:center;color:var(--ink);font-weight:800;font-size:18px;background:linear-gradient(transparent 23px,rgba(255,191,0,.12) 24px) var(--paper);background-size:100% 24px}
+.p0{clip-path:polygon(2% 10%,10% 2%,22% 9%,35% 1%,50% 8%,64% 2%,78% 9%,92% 1%,98% 11%,99% 40%,97% 62%,100% 88%,93% 98%,80% 92%,66% 99%,50% 93%,35% 100%,20% 94%,8% 99%,1% 90%,3% 60%,0% 35%)}
+.p1{clip-path:polygon(0% 6%,14% 1%,30% 8%,47% 2%,60% 9%,76% 1%,90% 7%,100% 3%,98% 30%,100% 55%,96% 80%,99% 96%,85% 90%,70% 100%,55% 92%,40% 99%,25% 91%,10% 100%,2% 93%,4% 65%,1% 40%)}
+.p2{clip-path:polygon(3% 3%,18% 8%,33% 1%,52% 7%,68% 1%,84% 8%,97% 2%,100% 20%,96% 45%,99% 70%,97% 97%,82% 91%,64% 99%,48% 90%,30% 98%,14% 92%,1% 99%,4% 72%,0% 48%,3% 22%)}
+@media (max-width:560px){.cw{width:124px}.paper{font-size:15.5px;padding:16px 6px}.cw.in .paper{padding:22px 6px 15px}}
+.tools{position:absolute;top:12px;right:12px;z-index:5;display:flex;gap:8px}
+.tb{width:44px;height:44px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:rgba(80,60,0,.4);box-shadow:inset 0 0 0 2px rgba(255,255,255,.4);transition:transform .18s cubic-bezier(.2,.8,.2,1),background .2s,opacity .2s}
+.tb svg{width:22px;height:22px;fill:currentColor}
+.sl{display:none}
+#mahorat.nosfx [data-a=sfx] .sl{display:block}
+#mahorat.nosfx [data-a=sfx]{opacity:.65}
+#mahorat .g{padding-top:64px}
+/* button animations */
+.btn,.sm,.tb{position:relative;overflow:hidden}
+.btn{transition:transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .18s,background .2s}
+.sm{transition:transform .18s cubic-bezier(.2,.8,.2,1),background .2s}
+.btn.pri::after{content:"";position:absolute;top:0;left:0;width:40%;height:100%;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(255,255,255,.6),transparent);transform:translateX(-160%) skewX(-20deg);animation:shine 3.4s ease-in-out 1.2s infinite}
+@keyframes shine{0%{transform:translateX(-160%) skewX(-20deg)}35%,100%{transform:translateX(420%) skewX(-20deg)}}
+@keyframes rise{from{opacity:0;translate:0 18px}}
+@keyframes pulse{50%{scale:1.04}}
+@keyframes float{50%{translate:0 -8px}}
+@keyframes rip{to{transform:scale(1);opacity:0}}
+@keyframes pop{40%{transform:scale(1.28) rotate(-8deg)}}
+:is(.m,.h,.w,.x)>*{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}
+:is(.m,.h,.w,.x)>:nth-child(2){animation-delay:.07s}:is(.m,.h,.w,.x)>:nth-child(3){animation-delay:.14s}:is(.m,.h,.w,.x)>:nth-child(4){animation-delay:.21s}:is(.m,.h,.w,.x)>:nth-child(5){animation-delay:.28s}:is(.m,.h,.w,.x)>:nth-child(6){animation-delay:.35s}
+.bg-screen .btn.pri{animation:rise .55s cubic-bezier(.2,.8,.2,1) .25s both,pulse 2.6s ease-in-out 1.2s infinite}
+.m .logo{animation:rise .55s cubic-bezier(.2,.8,.2,1) both,float 4s ease-in-out .6s infinite}
+.rip{position:absolute;border-radius:50%;background:rgba(255,255,255,.5);transform:scale(0);animation:rip .6s ease-out forwards;pointer-events:none}
+.tb.pop{animation:pop .38s ease}
+@media (hover:hover){.btn:hover{transform:translateY(-3px) scale(1.03)}.btn:not(.pri):hover{background:rgba(80,60,0,.58)}.sm:hover{transform:translateY(-2px);background:rgba(80,60,0,.62)}.tb:hover{transform:scale(1.1) rotate(-6deg);background:rgba(80,60,0,.6)}}
+.btn:active{transform:translateY(3px) scale(.98)}.sm:active{transform:scale(.94)}.tb:active{transform:scale(.9)}
+.shake{animation:sh .35s}
+@keyframes sh{25%{translate:-6px}50%{translate:6px}75%{translate:-4px}}
+.big{font-size:56px;font-weight:900}
+@media (prefers-reduced-motion:reduce){#mahorat *{transition:none!important;animation:none!important}}
+</style>
+<style>html,body{max-width:100%;overflow-x:clip}button:focus-visible{outline:3px solid #ffe083;outline-offset:4px}.mahorat-game-credit{position:fixed;bottom:6px;left:50%;transform:translateX(-50%);z-index:9999;max-width:90%;white-space:nowrap;font:11px/1.5 system-ui,sans-serif;color:#ffffff;background:#6d5307c9;padding:4px 11px;border-radius:99px;pointer-events:none}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}@media(max-width:767px){body{background-attachment:scroll}.mahorat-game-credit{font-size:10px}.chip{backdrop-filter:none}canvas{touch-action:manipulation}}</style><style>.cw.selected,.cw:focus-visible{outline:3px solid #ffbf00;outline-offset:4px}@media(max-width:500px){.cw{max-width:125px}}</style><style>:root[data-site-theme=dark] #mahorat{background:radial-gradient(ellipse at 85% 10%,#8b6e1877,transparent 55%),linear-gradient(145deg,#504010,#362b0a)}:root[data-site-theme=dark] .desk{background:linear-gradient(#40330a,#2d2407)}.btn:hover,.btn:focus-visible{animation-play-state:paused}</style><style data-mahorat-theme>
+ body{color:#39280d}h1,h2,.title,.ttl,.sub,.subtitle,.best,.hint{color:#39280d;text-shadow:none}.mahorat-game-credit{background:#4c320de6;color:#fff9e9}
+ #menu,#start,#bye,.m,.h,.x{box-sizing:border-box}button:focus-visible{outline:3px solid #713e09;outline-offset:4px}
+ .btn,.ghost,.primary,.secondary{background:#fff9e9;color:#452e0e;border:1px solid #8b5b2640;box-shadow:0 5px 0 #bb831f40;max-width:calc(100vw - 32px)}
+ .btn:hover,.ghost:hover,.primary:hover,.secondary:hover{background:#fff;box-shadow:0 7px 0 #bb831f40}
+ .langs button{color:#452e0e}.langs button.on{background:#51340f;color:white}#mahorat{color:#39280d}#mahorat .btn{color:#39280d;background:#fff7df}#mahorat .how{background:#fff7df;color:#39280d}
+ #menu .logo.hero,#start>.logo{width:96px;height:112px;margin:0;filter:none}#menu h1{line-height:1.08}
+ #bg,#bgf,.fx{opacity:.35}
+ @media(max-height:650px){.screen.on,#start,#bye{padding-block:16px;gap:10px}#menu .logo.hero,#start>.logo{width:62px;height:72px}.btn,.ghost{padding:10px 20px}.screen h1{font-size:36px}}
+ </style><style>.btn.ghost{background:#65420f;color:#fff9ed;border-color:#65420f}.btn.ghost:hover{background:#4e320a}</style></head>
+<body style="margin:0">
+<div id="mahorat" data-s="menu">
+<svg width="0" height="0" style="position:absolute"><defs><symbol id="lg" viewBox="0 0 240 280"><image href="/img/mahorat-logo-no-BG.png" width="240" height="280"/></symbol></defs></svg>
+<div class="fx">
+<svg viewBox="0 0 240 280" style="width:200px;left:-40px;top:4%;transform:rotate(-15deg)"><image href="/img/mahorat-logo-no-BG.png" width="240" height="280" preserveAspectRatio="xMidYMid meet"/></svg>
+<svg viewBox="0 0 240 280" style="width:120px;right:8%;top:3%;transform:rotate(12deg)"><image href="/img/mahorat-logo-no-BG.png" width="240" height="280" preserveAspectRatio="xMidYMid meet"/></svg>
+<svg viewBox="0 0 240 280" style="width:260px;right:-60px;top:30%;transform:rotate(-10deg)"><image href="/img/mahorat-logo-no-BG.png" width="240" height="280" preserveAspectRatio="xMidYMid meet"/></svg>
+<svg viewBox="0 0 240 280" style="width:90px;left:12%;top:38%;transform:rotate(20deg)"><image href="/img/mahorat-logo-no-BG.png" width="240" height="280" preserveAspectRatio="xMidYMid meet"/></svg>
+<svg viewBox="0 0 240 280" style="width:170px;left:-30px;top:62%;transform:rotate(8deg)"><image href="/img/mahorat-logo-no-BG.png" width="240" height="280" preserveAspectRatio="xMidYMid meet"/></svg>
+<svg viewBox="0 0 240 280" style="width:130px;right:15%;top:70%;transform:rotate(-18deg)"><image href="/img/mahorat-logo-no-BG.png" width="240" height="280" preserveAspectRatio="xMidYMid meet"/></svg>
+<svg viewBox="0 0 240 280" style="width:220px;left:42%;top:86%;transform:rotate(6deg)"><image href="/img/mahorat-logo-no-BG.png" width="240" height="280" preserveAspectRatio="xMidYMid meet"/></svg>
+</div>
+
+<div class="tools">
+<button class="tb" data-a="sfx" aria-label="Ovoz" title="Ovoz"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9z"/><path d="M15.5 8.5a5 5 0 010 7M18 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><g class="sl" fill="none" stroke-linecap="round"><path d="M4 4l16 16" stroke="#664f0a" stroke-width="5"/><path d="M4 4l16 16" stroke="#ffffff" stroke-width="2.2"/></g></svg></button>
+</div>
+
+<section class="bg-screen m">
+  <svg class="logo" viewBox="0 0 240 280"><image href="/img/mahorat-logo-no-BG.png" width="240" height="280" preserveAspectRatio="xMidYMid meet"/></svg>
+  <h1 class="ttl">Mahorat<br>Word Game</h1>
+  <p class="sub">Inglizcha so'zlarni o'zbekcha tarjimasiga moslang</p>
+  <button class="btn pri" data-a="play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg>O'yin</button>
+  <button class="btn" data-a="how">Qanday o'ynaladi</button>
+  <button class="btn" data-a="exit">Chiqish</button>
+  <div class="best" id="bgBest"></div>
+</section>
+
+<section class="bg-screen h">
+  <h2 class="ttl" style="font-size:36px">Qanday o'ynaladi</h2>
+  <ol class="how">
+    <li>O'yin A2 darajasidan boshlanadi. Hammasini topsangiz, B1, B2, C1 va C2 darajalari ochiladi.</li>
+    <li>Tepada 5 ta o'zbekcha so'z bor.</li>
+    <li>Pastda qog'oz parchalarida 20 ta inglizcha so'z sochilgan. 15 tasi ortiqcha.</li>
+    <li>So'zni sudrab, mos o'zbekcha so'z ostiga qo'ying. To'g'ri yoki noto'g'ri — baribir joylashadi.</li>
+    <li>5 ta so'z joylangach, javoblar 1,5 soniyadan keyin o'zi tekshiriladi. Xato bo'lsa, so'zlar qayta sochiladi.</li>
+  </ol>
+  <button class="btn pri" data-a="menu">Menyu</button>
+</section>
+
+<section class="bg-screen g">
+  <div class="bar">
+    <b><svg viewBox="0 0 240 280"><image href="/img/mahorat-logo-no-BG.png" width="240" height="280" preserveAspectRatio="xMidYMid meet"/></svg>Mahorat</b>
+    <span class="stat">⏱ <span id="bgT">0:00</span></span>
+    <span class="stat">Daraja: <span id="bgL">A2</span></span>
+    <span class="stat">Xatolar: <span id="bgE">0</span></span>
+    <span class="grp"><button class="sm" data-a="menu">Menyu</button><button class="sm" data-a="exit">Chiqish</button></span>
+  </div>
+  <div class="top" id="bgTop"></div>
+  <div class="act">
+    <p class="say" id="bgSay" aria-live="polite"></p>
+  </div>
+  <div class="desk">
+    <p class="hint">So'zlarni sudrab, tepadagi o'zbekcha so'z ostiga qo'ying</p>
+    <div class="cards" id="bgDesk"></div>
+  </div>
+</section>
+
+<section class="bg-screen w">
+  <div class="big">🎉</div>
+  <h2 class="ttl" id="bgWT" style="font-size:36px;max-width:520px;line-height:1.15">Hammasi to'g'ri!</h2>
+  <p class="sub" id="bgRes"></p>
+  <button class="btn pri" id="bgNext" data-a="next">Keyingi daraja</button>
+  <button class="btn" data-a="menu">Menyu</button>
+</section>
+
+<section class="bg-screen x">
+  <svg class="logo" viewBox="0 0 240 280"><image href="/img/mahorat-logo-no-BG.png" width="240" height="280" preserveAspectRatio="xMidYMid meet"/></svg>
+  <h2 class="ttl" style="font-size:clamp(28px,6vw,44px);max-width:520px;line-height:1.15">O'yin uchun rahmat,<br>ko'rishguncha!</h2>
+</section>
+</div>
+
+<script>
+(function(){
+var R=document.getElementById("mahorat");
+var LN=["A2","B1","B2","C1","C2"],LV=["apple|olma;house|uy;water|suv;friend|do'st;book|kitob;school|maktab;street|ko'cha;market|bozor;doctor|shifokor;kitchen|oshxona;window|deraza;winter|qish;river|daryo;mountain|tog';ticket|chipta;bread|non;milk|sut;cheese|pishloq;egg|tuxum;fish|baliq;meat|go'sht;rice|guruch;sugar|shakar;salt|tuz;tea|choy;coffee|qahva;juice|sharbat;soup|sho'rva;breakfast|nonushta;lunch|tushlik;plate|likopcha;knife|pichoq;spoon|qoshiq;fork|sanchqi;cup|piyola;bottle|butilka;table|stol;chair|stul;bed|to'shak;door|eshik;floor|pol;wall|devor;roof|tom;garden|bog';tree|daraxt;flower|gul;grass|o't;sun|quyosh;star|yulduz;sky|osmon;rain|yomg'ir;snow|qor;wind|shamol;cloud|bulut;sea|dengiz;lake|ko'l;road|yo'l;bridge|ko'prik;city|shahar;village|qishloq;country|mamlakat;shop|do'kon;hospital|kasalxona;hotel|mehmonxona;station|bekat;bus|avtobus;train|poyezd;car|mashina;bike|velosiped;plane|samolyot;boat|qayiq;ship|kema;phone|telefon;mother|ona;father|ota;sister|opa;brother|aka;son|o'g'il;daughter|qiz;baby|chaqaloq;uncle|amaki;aunt|xola;grandmother|buvi;grandfather|bobo;husband|er;wife|xotin;child|bola;man|erkak;woman|ayol;teacher|o'qituvchi;student|talaba;head|bosh;hand|qo'l;foot|oyoq;eye|ko'z;ear|quloq;nose|burun;mouth|og'iz;tooth|tish;hair|soch;face|yuz;heart|yurak;finger|barmoq;shirt|ko'ylak;hat|qalpoq;shoes|poyabzal;coat|palto;dress|libos;socks|paypoq;bag|sumka;pocket|cho'ntak;happy|xursand;big|katta;small|kichik;cheap|arzon;heavy|og'ir;dirty|iflos;clean|toza;new|yangi;old|eski;hot|issiq;cold|sovuq;fast|tez;slow|sekin;easy|oson;difficult|qiyin;long|uzun;tall|baland;empty|bo'sh;full|to'la;sweet|shirin;sour|nordon;bitter|achchiq;soft|yumshoq;hard|qattiq;noisy|shovqinli;quiet|jim;strong|kuchli;weak|zaif;rich|boy;poor|kambag'al;young|yosh;kind|mehribon;lazy|dangasa;busy|band;ready|tayyor;late|kech;early|erta;tired|charchagan;hungry|och;thirsty|chanqoq;sick|kasal;healthy|sog'lom;beautiful|go'zal;ugly|xunuk;right|to'g'ri;wrong|noto'g'ri;free|bepul;wide|keng;narrow|tor;learn|o'rganmoq;forget|unutmoq;sleep|uxlamoq;read|o'qimoq;write|yozmoq;speak|gapirmoq;listen|tinglamoq;walk|yurmoq;run|yugurmoq;swim|suzmoq;jump|sakramoq;sing|kuylamoq;play|o'ynamoq;work|ishlamoq;cook|pishirmoq;wash|yuvmoq;open|ochmoq;close|yopmoq;give|bermoq;take|olmoq;sell|sotmoq;carry|ko'tarmoq;throw|otmoq;catch|tutmoq;push|itarmoq;pull|tortmoq;wait|kutmoq;come|kelmoq;go|bormoq;stay|qolmoq;live|yashamoq;love|sevmoq;like|yoqtirmoq;ask|so'ramoq;answer|javob;call|chaqirmoq;send|yubormoq;find|topmoq;lose|yo'qotmoq;win|yutmoq;draw|chizmoq;paint|bo'yamoq;think|o'ylamoq;know|bilmoq;understand|tushunmoq;remember|eslamoq;want|xohlamoq;try|urinmoq;start|boshlamoq;finish|tugatmoq;stop|to'xtamoq;wear|kiymoq;drink|ichmoq;eat|yemoq;laugh|kulmoq;cry|yig'lamoq;smile|jilmaymoq;shout|baqirmoq;break|sindirmoq;build|qurmoq;fall|yiqilmoq;grow|o'smoq;count|sanamoq;cut|kesmoq;fix|tuzatmoq;hide|yashirmoq;today|bugun;tomorrow|ertaga;yesterday|kecha;week|hafta;month|oy;year|yil;minute|daqiqa;morning|ertalab;evening|kechqurun;night|tun;day|kun;Monday|dushanba;Friday|juma;Sunday|yakshanba;red|qizil;blue|ko'k;green|yashil;yellow|sariq;black|qora;white|oq;brown|jigarrang;pink|pushti;grey|kulrang;dog|it;cat|mushuk;horse|ot;cow|sigir;sheep|qo'y;bird|qush;lion|sher;bear|ayiq;rabbit|quyon;chicken|tovuq;mouse|sichqon;wolf|bo'ri;monkey|maymun;elephant|fil;snake|ilon;tiger|yo'lbars;duck|o'rdak;goat|echki;donkey|eshak;camel|tuya;fox|tulki;banana|banan;orange|apelsin;grape|uzum;lemon|limon;potato|kartoshka;tomato|pomidor;onion|piyoz;carrot|sabzi;cucumber|bodring;cherry|olcha;melon|qovun;watermelon|tarvuz;peach|shaftoli;pear|nok","advice|maslahat;believe|ishonmoq;culture|madaniyat;delay|kechikmoq;environment|muhit;expensive|qimmat;guess|taxmin;lonely|yolg'iz;necessary|zarur;opinion|fikr;patient|sabrli;popular|mashhur;safe|xavfsiz;society|jamiyat;success|muvaffaqiyat;tradition|an'ana;useful|foydali;warn|ogohlantirmoq;repair|ta'mirlamoq;polite|xushmuomala;crowd|olomon;dangerous|xavfli;neighbour|qo'shni;experience|tajriba;accident|halokat;adventure|sarguzasht;ability|qobiliyat;attention|e'tibor;chance|imkoniyat;custom|urf;decision|qaror;description|tasvir;disease|kasallik;education|ta'lim;emergency|favqulodda;fear|qo'rquv;feeling|tuyg'u;freedom|erkinlik;goal|maqsad;habit|odat;health|salomatlik;imagine|tasavvur;independent|mustaqil;invite|taklif;journey|safar;knowledge|bilim;language|til;marriage|nikoh;memory|xotira;mistake|xato;nature|tabiat;pain|og'riq;peace|tinchlik;plan|reja;pleasure|zavq;promise|va'da;protect|asramoq;reason|sabab;result|natija;secret|sir;silence|sukunat;skill|mahorat;solution|yechim;surprise|hayrat;trust|ishonch;truth|haqiqat;valley|vodiy;wisdom|donolik;worry|xavotir;compare|solishtirmoq;connect|bog'lamoq;create|yaratmoq;destroy|buzmoq;explain|tushuntirmoq;introduce|tanishtirmoq;measure|o'lchamoq;notice|payqamoq;organize|uyushtirmoq;recognize|tanimoq;regret|afsus;remind|eslatmoq;respect|hurmat;rescue|qutqarmoq;reply|javob;curious|qiziquvchan;familiar|tanish;foolish|ahmoq;furious|g'azabli;gentle|muloyim;guilty|aybdor;jealous|rashkchi;modern|zamonaviy;nervous|asabiy;powerful|qudratli;proud|g'ururli;rude|qo'pol;serious|jiddiy;shy|uyatchan;strange|g'alati;sudden|to'satdan;terrible|dahshatli;thin|ingichka;thick|qalin;tiny|mitti;unusual|noodatiy;valuable|qimmatbaho;wild|yovvoyi;wise|dono;usual|odatiy;various|turli;wealth|boylik;weapon|qurol;crime|jinoyat;police|politsiya;prison|qamoq;court|sud;law|qonun;government|hukumat;election|saylov;war|urush;victory|g'alaba;enemy|dushman;island|orol;desert|cho'l;forest|o'rmon;hill|tepalik;cave|g'or;ocean|okean;storm|bo'ron;earthquake|zilzila;fire|olov;smoke|tutun;dust|chang;gold|oltin;silver|kumush;iron|temir;stone|tosh;wood|yog'och;paper|qog'oz;farmer|dehqon;builder|quruvchi;driver|haydovchi;cook|oshpaz;pilot|uchuvchi;nurse|hamshira;lawyer|advokat;artist|rassom;writer|yozuvchi;singer|qo'shiqchi;judge|sudya;soldier|askar;engineer|muhandis;scientist|olim;tourist|sayyoh;guest|mehmon;stranger|notanish;customer|mijoz;boss|boshliq","achieve|erishmoq;benefit|foyda;brief|qisqa;cautious|ehtiyotkor;challenge|sinov;consequence|oqibat;efficient|samarali;enormous|ulkan;estimate|baholamoq;flexible|egiluvchan;gather|yig'moq;hesitate|ikkilanmoq;honest|halol;improve|yaxshilamoq;maintain|saqlamoq;obvious|ravshan;persuade|ishontirmoq;replace|almashtirmoq;struggle|kurashmoq;rare|noyob;reduce|kamaytirmoq;ancient|qadimiy;generous|saxiy;distinguish|ajratmoq;absorb|singdirmoq;accurate|aniq;acquire|orttirmoq;adapt|moslashmoq;admire|hayratlanmoq;affect|ta'sir;alternative|muqobil;anxious|tashvishli;approach|yondashuv;attitude|munosabat;authority|hokimiyat;awareness|xabardorlik;boundary|chegara;capable|qodir;cease|to'xtatmoq;characteristic|xususiyat;circumstance|vaziyat;claim|da'vo;combine|birlashtirmoq;competition|raqobat;complaint|shikoyat;concept|tushuncha;conclusion|xulosa;conflict|mojaro;confuse|chalkashtirmoq;contribution|hissa;cooperate|hamkorlik;critic|tanqidchi;criticism|tanqid;demand|talab;depend|bog'liq;detect|aniqlamoq;determine|belgilamoq;develop|rivojlanmoq;devote|bag'ishlamoq;discipline|intizom;display|namoyish;dispute|bahs;distribute|tarqatmoq;economy|iqtisod;emphasis|urg'u;encourage|rag'batlantirmoq;ensure|ta'minlamoq;evidence|dalil;exceed|oshmoq;expand|kengaytirmoq;extend|uzaytirmoq;fashion|moda;flaw|nuqson;focus|diqqat;function|vazifa;fundamental|asosiy;guarantee|kafolat;harsh|qattiqqo'l;heritage|meros;highlight|ta'kidlamoq;indicate|ko'rsatmoq;influence|nufuz;injury|jarohat;inspire|ilhomlantirmoq;interpret|sharhlamoq;investigate|tekshirmoq;justice|adolat;keen|ishtiyoqli;loyal|sodiq;manage|uddalamoq;moral|axloq;negotiation|muzokara;obstacle|to'siq;occupy|egallamoq;opponent|raqib;overcome|yengmoq;participate|qatnashmoq;perception|idrok;permanent|doimiy;potential|salohiyat;priority|ustuvor;privilege|imtiyoz;prohibit|taqiqlamoq;prospect|istiqbol;provoke|qo'zg'atmoq;purchase|xarid;rational|oqilona;recover|tiklanmoq;reject|rad;relevant|dolzarb;rely|suyanmoq;remarkable|ajoyib;resist|qarshilik;resource|resurs;restrict|cheklamoq;reward|mukofot;risk|xavf;sacrifice|qurbon;scope|ko'lam;shift|siljimoq;significant|muhim;similar|o'xshash;solve|yechmoq;source|manba;stable|barqaror;strategy|strategiya;stress|bosim;suspect|gumon;temporary|vaqtinchalik;tendency|moyillik;threat|tahdid;unique|yagona;urgent|shoshilinch;vital|hayotiy;vivid|yorqin;voluntary|ixtiyoriy;wage|maosh;witness|guvoh;quote|iqtibos;trend|yo'nalish;layer|qatlam;surface|sirt;border|chekka;access|kirish;adjust|sozlamoq;aid|yordam;announce|e'lon;anniversary|yubiley;appoint|tayinlamoq;assist|ko'maklashmoq;atmosphere|atmosfera;audience|tomoshabin;available|mavjud;budget|byudjet;campaign|kampaniya;career|kasb;ceremony|marosim;colleague|hamkasb;community|jamoa;contract|shartnoma;convenient|qulay;currency|valyuta;damage|zarar;debate|munozara;disaster|ofat;distance|masofa;document|hujjat;employ|yollamoq;equipment|jihoz;exhibit|ko'rgazma;faith|e'tiqod;flood|toshqin;fuel|yoqilg'i;generation|avlod;grateful|minnatdor;income|daromad;industry|sanoat;insurance|sug'urta;poverty|qashshoqlik;salary|oylik;talent|iste'dod;tax|soliq;theory|nazariya;unity|birlik;volunteer|ko'ngilli","abundant|mo'l;ambiguous|noaniq;inevitable|muqarrar;diligent|tirishqoq;fragile|mo'rt;reluctant|istaksiz;justify|oqlamoq;conceal|yashirmoq;enhance|kuchaytirmoq;mitigate|yumshatmoq;reliable|ishonchli;scarce|tanqis;sufficient|yetarli;verify|tekshirmoq;vulnerable|himoyasiz;ruthless|shafqatsiz;genuine|haqiqiy;trivial|arzimas;obsolete|eskirgan;profound|chuqur;arbitrary|o'zboshimcha;undermine|zaiflashtirmoq;sophisticated|murakkab;adhere|rioya;advocate|himoyachi;aggregate|yig'indi;amend|tuzatmoq;articulate|ifodalamoq;aspire|intilmoq;assert|tasdiqlamoq;augment|ko'paytirmoq;autonomy|muxtoriyat;avert|chetlatmoq;bewildered|sarosimada;blatant|yaqqol;capacity|sig'im;coherent|izchil;collapse|qulamoq;comply|bo'ysunmoq;condemn|qoralamoq;consensus|kelishuv;constraint|cheklov;contempt|nafrat;convey|yetkazmoq;credible|ishonarli;curb|jilovlamoq;deceive|aldamoq;deficiency|kamchilik;deteriorate|yomonlashmoq;discrepancy|nomuvofiqlik;diminish|kamaymoq;drastic|keskin;endorse|ma'qullamoq;endure|bardosh;enforce|majburlamoq;enigma|jumboq;erode|yemirilmoq;evade|qochmoq;exaggerate|bo'rttirmoq;exhaustive|to'liq;fabricate|to'qimoq;feasible|mumkin;futile|besamar;grasp|anglamoq;hinder|xalaqit;hypothesis|faraz;illuminate|yoritmoq;impartial|xolis;inadvertent|beixtiyor;indifferent|befarq;indispensable|ajralmas;inherent|tug'ma;insight|farosat;integrity|poklik;intricate|chigal;irrelevant|ahamiyatsiz;mandatory|majburiy;perpetual|abadiy;pledge|qasam;precise|aniq;prejudice|noxolislik;rebuke|koyimoq;reconcile|yarashtirmoq;refrain|tiyilmoq;reinforce|mustahkamlamoq;remedy|davo;repress|bostirmoq;restore|tiklamoq;retaliate|qasos;scrutiny|sinchkovlik;sever|uzmoq;skeptical|shubhali;stagnant|turg'un;subtle|nozik;succumb|taslim;superficial|yuzaki;supplement|qo'shimcha;tangible|moddiy;tedious|zerikarli;thrive|gullamoq;transient|vaqtincha;unanimous|yakdil;utilize|foydalanmoq;whim|injiqlik;yield|hosil;zeal|g'ayrat;accumulate|to'plamoq;adverse|noqulay;allocate|ajratmoq;astute|zukko;bestow|in'om;bond|rishta;brisk|chaqqon;burden|yuk;chaos|tartibsizlik;cohesion|jipslik;compile|jamlamoq;conform|moslashuv;accountable|hisobdor;alienate|begonalashtirmoq;alliance|ittifoq;anecdote|latifa;arrogant|mag'rur;ascend|ko'tarilmoq;bizarre|ajabtovur;boast|maqtanmoq;breakthrough|kashfiyot;chronic|surunkali;cling|yopishmoq;compassion|rahm;conscience|vijdon;corrupt|buzuq;cynical|kinoyali;delusion|xomxayol;dignity|sha'n;discard|tashlamoq;disguise|niqob;dominate|hukmronlik;dread|vahima;elegant|zarif;embrace|quchmoq;enrich|boyitmoq;envy|hasad;exile|surgun;fugitive|qochoq;harbor|bandargoh;hostile|adovatli;humble|kamtar;hurdle|g'ov;hypocrisy|riyokorlik;illusion|xayol;impulse|turtki;lament|nolamoq;loophole|bo'shliq;ludicrous|kulgili;mediocre|o'rtamiyona;merge|qo'shilmoq;mutual|o'zaro;oversee|nazorat;plea|iltimos;ponder|mulohaza;prestige|obro';quest|izlanish;savage|vahshiy;shallow|sayoz;solitude|yolg'izlik;sorrow|qayg'u;temptation|vasvasa;threshold|ostona;torment|azob;trait|xislat;tremble|titramoq;tyrant|zolim;vanish|g'oyib;venture|tavakkal;wander|kezmoq;weary|horg'in;wrath|g'azab","ephemeral|o'tkinchi;meticulous|puxta;ostentatious|dabdabali;pragmatic|amaliy;reticent|kamgap;tenacious|qat'iyatli;candid|ochiq;eloquent|notiq;frugal|tejamkor;gullible|soddadil;obscure|tushunarsiz;benevolent|mehribon;arduous|mashaqqatli;alleviate|yengillashtirmoq;exacerbate|og'irlashtirmoq;aloof|sovuqqon;versatile|ko'pqirrali;resilient|chidamli;volatile|beqaror;lenient|yumshoq;reckless|beparvo;audacious|jasoratli;mundane|kundalik;verbose|so'zamol;acrimony|adovat;adamant|o'jar;alacrity|chaqqonlik;ambivalent|ikkilanuvchan;anomaly|g'ayritabiiylik;apathy|loqaydlik;arcane|sirli;austere|sodda;avarice|ziqnalik;banal|oddiy;belligerent|urushqoq;bleak|xira;brazen|beadab;brevity|qisqalik;clandestine|yashirin;colloquial|so'zlashuv;cunning|ayyor;defiant|itoatsiz;despondent|umidsiz;destitute|muhtoj;dichotomy|ikkilik;diffident|uyatchang;empathy|hamdardlik;equanimity|xotirjamlik;erudite|bilimdon;exemplary|namunali;fastidious|talabchan;fortitude|matonat;frivolous|yengiltak;haughty|takabbur;impeccable|benuqson;impetuous|shoshqaloq;incessant|tinimsiz;inept|qobiliyatsiz;intrepid|dovyurak;irate|jahldor;jovial|quvnoq;lethargic|bo'shashgan;lucid|ravon;magnanimous|olijanob;malevolent|yovuz;nostalgia|sog'inch;opulent|hashamatli;pensive|o'ychan;pernicious|zararli;prodigal|isrofgar;prolific|unumdor;quaint|g'aroyib;remorse|pushaymonlik;sanguine|umidvor;scrupulous|vijdonli;serene|osoyishta;solemn|viqorli;sullen|xafa;sycophant|xushomadgo;unscrupulous|vijdonsiz;vehement|shiddatli;venerable|hurmatli;vigilant|hushyor;whimsical|injiq;zealous|g'ayratli;abhor|jirkanmoq;abstain|saqlanmoq;affable|samimiy;callous|shafqatsiz;circumspect|ehtiyotli;copious|serob;dauntless|qo'rqmas;decorum|odob;deft|epchil;disdain|mensimaslik;docile|bo'ysunuvchan;ebullient|jo'shqin;eradicate|yo'qotmoq;fickle|o'zgaruvchan;hapless|baxtsiz;indignant|ranjigan;ingenious|topqir;lavish|saxovatli;lofty|ulug';morose|g'amgin;abrupt|to'satdan;accolade|olqish;acquiesce|rozilashmoq;admonish|tanbeh;adversity|qiyinchilik;allude|ishora;amicable|do'stona;apex|cho'qqi;atrocity|vahshiylik;audacity|jasorat;banish|quvmoq;barren|qurg'oq;berate|so'kmoq;blithe|tashvishsiz;bountiful|serhosil;bravado|po'pisa;calamity|falokat;camaraderie|do'stlik;clemency|marhamat;commend|maqtamoq;condone|kechirmoq;covet|havas;craven|qo'rqoq;crude|dag'al;daunt|cho'chitmoq;defer|kechiktirmoq;deluge|sel;derelict|tashlandiq;desolate|huvillagan;despot|mustabid;detest|nafratlanmoq;devout|dindor;disperse|tarqalmoq;dogged|qaysar;dwindle|so'nmoq;elegy|marsiya;ennui|zerikish;epitome|timsol;evoke|uyg'otmoq;extol|ulug'lamoq;fallacy|yanglish;feeble|ojiz;ferocious|yirtqich;fetter|kishan;forge|soxtalashtirmoq;fruitless|samarasiz;gaudy|olapar;genial|xushfe'l;glib|chechan;haven|boshpana;humane|insonparvar;humility|kamtarlik;hypocrite|munofiq;illustrious|nomdor;implore|yolvormoq;inane|mazmunsiz;indelible|o'chmas;inert|harakatsiz;infamous|badnom;infer|chamalamoq;insatiable|to'ymas;intrigue|fitna;lucrative|daromadli;mar|buzmoq;meek|yuvosh;mercenary|yollanma;moot|bahsli;ordeal|sinov;ornate|bezakli;parched|qurigan;plunder|talamoq;poignant|ta'sirchan;precipice|jar;proficient|mohir;proliferate|ko'paymoq;ravage|vayron;redundant|ortiqcha;relish|lazzat;renowned|dong'dor;repent|tavba;ridicule|kulgi;robust|baquvvat;rustic|dehqoncha;sabotage|sabotaj;scant|kam;shun|chetlamoq;slander|tuhmat;sluggish|sust;solace|taskin;squander|sovurmoq;stifle|bo'g'moq;stingy|xasis;strife|nizo;subdue|bo'ysundirmoq;succinct|lo'nda;swindle|firibgarlik;tepid|iliq;tirade|haqorat;treacherous|xoin;turmoil|g'alayon;tyranny|zulm;unkempt|bejirim;vex|bezovta;virulent|zaharli;wither|so'lmoq;wretched|bechora"].map(function(t){return t.split(";").map(function(s){var a=s.split("|");return{w:a[0],u:a[1]}})});
+var K="mahoratBest",ct,L=0,CW=148,CHT=58,T0,tm,mist,busy,cards,slotsEl,zones,slotCard,deskH,drag=null,vy=0,raf=0;
+function $(i){return document.getElementById(i)}
+function sh(a){for(var i=a.length-1;i>0;i--){var j=Math.random()*(i+1)|0,t=a[i];a[i]=a[j];a[j]=t}return a}
+function fmt(s){return (s/60|0)+":"+("0"+s%60).slice(-2)}
+function best(l){try{return +localStorage.getItem(K+LN[l])||0}catch(e){return 0}}
+function say(t){$("bgSay").textContent=t||""}
+function menu(){clearInterval(tm);clearTimeout(ct);R.dataset.s="menu";var b=best(0);$("bgBest").textContent=b?"A2 rekordi: "+fmt(b):""}
+function quit(){clearInterval(tm);clearTimeout(ct);S.bye();R.dataset.s="exit";try{parent.postMessage({mahorat:"exit"},location.origin)}catch(e){}document.dispatchEvent(new CustomEvent("mahorat:exit"))}
+/* ===== AUDIO (all sounds are synthesized, no files) ===== */
+var AU={ctx:null,ns:false,sw:null};
+try{AU.ns=localStorage.getItem("mahoratSfx")==="1"}catch(e){}
+function mtof(n){return 440*Math.pow(2,(n-69)/12)}
+function initAudio(){
+  if(AU.ctx)return;
+  var C=window.AudioContext||window.webkitAudioContext;if(!C)return;
+  var c=AU.ctx=new C(),comp=c.createDynamicsCompressor();comp.connect(c.destination);
+  AU.sfx=c.createGain();AU.sfx.gain.value=.8;AU.sfx.connect(comp);
+  var nb=c.createBuffer(1,c.sampleRate,c.sampleRate),dd=nb.getChannelData(0);for(var i=0;i<dd.length;i++)dd[i]=Math.random()*2-1;AU.nb=nb;
+  if(c.state==="suspended")c.resume();
+}
+function tone(ty,f,t,d,v,dest,att){
+  var c=AU.ctx,o=c.createOscillator(),g=c.createGain();
+  o.type=ty;o.frequency.setValueAtTime(f,t);
+  g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+(att||.005));g.gain.exponentialRampToValueAtTime(.0001,t+d);
+  o.connect(g);g.connect(dest||AU.sfx);
+  o.start(t);o.stop(t+d+.05)}
+function blip(f1,f2,t,d,v,ty){
+  var c=AU.ctx,o=c.createOscillator(),g=c.createGain();
+  o.type=ty||"sine";o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(f2,t+d);
+  g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+  o.connect(g);g.connect(AU.sfx);o.start(t);o.stop(t+d+.02)}
+function noise(t,d,ft,f,v,f2,dest){
+  var c=AU.ctx,n=c.createBufferSource(),b=c.createBiquadFilter(),g=c.createGain();
+  n.buffer=AU.nb;b.type=ft;b.frequency.setValueAtTime(f,t);if(f2)b.frequency.exponentialRampToValueAtTime(f2,t+d);
+  g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+  n.connect(b);b.connect(g);g.connect(dest||AU.sfx);n.start(t,Math.random()*.4);n.stop(t+d+.02)}
+function sfx(fn){if(!AU.ctx||AU.ns||AU.ctx.state!=="running")return;fn(AU.ctx.currentTime+.01)}
+function bells(a,t,gap,d,v){a.forEach(function(f,k){tone("sine",f,t+k*gap,d,v,AU.sfx,.005);tone("triangle",f*2,t+k*gap,d*.5,v*.25,AU.sfx,.005)})}
+var S={
+  click:function(){sfx(function(t){tone("triangle",660,t,.12,.16);tone("sine",990,t+.03,.1,.08)})},
+  pick:function(){sfx(function(t){blip(480,760,t,.09,.18);noise(t,.06,"bandpass",3200,.05,0)})},
+  dropSlot:function(){sfx(function(t){blip(340,190,t,.14,.3);noise(t,.08,"bandpass",1600,.07,0);tone("sine",1318.5,t+.04,.25,.05)})},
+  dropDesk:function(){sfx(function(t){blip(260,160,t,.1,.14);noise(t,.07,"bandpass",2200,.05,0)})},
+  whoosh:function(){sfx(function(t){noise(t,.5,"bandpass",500,.12,2600)})},
+  swStart:function(){sfx(function(t){
+    var c=AU.ctx,o=c.createOscillator(),g=c.createGain();
+    o.frequency.setValueAtTime(330,t);o.frequency.exponentialRampToValueAtTime(660,t+1.45);
+    g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.05,t+1.4);g.gain.linearRampToValueAtTime(.0001,t+1.5);
+    o.connect(g);g.connect(AU.sfx);o.start(t);o.stop(t+1.55);AU.sw={o:o,g:g}})},
+  swStop:function(){var w=AU.sw;AU.sw=null;if(!w||!AU.ctx)return;try{var t=AU.ctx.currentTime;w.g.gain.cancelScheduledValues(t);w.g.gain.setValueAtTime(w.g.gain.value,t);w.g.gain.linearRampToValueAtTime(.0001,t+.06);w.o.stop(t+.08)}catch(e){}},
+  win:function(last){sfx(function(t){
+    bells([523.25,659.25,783.99,1046.5],t,.11,1.3,.2);bells([1568,2093,2637],t+.5,.09,.8,.08);
+    if(last)bells([1046.5,1318.5,1568,2093,2637,3136],t+1.1,.12,1.4,.12)})},
+  bad:function(){sfx(function(t){tone("sine",392,t,.35,.2,AU.sfx,.01);tone("sine",311.13,t+.18,.5,.2,AU.sfx,.01)})},
+  bye:function(){sfx(function(t){bells([1046.5,783.99,659.25,523.25],t,.16,.9,.14)})}
+};
+function save(k,v){try{localStorage.setItem(k,v?"1":"0")}catch(e){}}
+function setSfx(off){AU.ns=off;R.classList.toggle("nosfx",off);save("mahoratSfx",off)}
+function ripple(b,e){var r=b.getBoundingClientRect(),d=Math.max(r.width,r.height)*2,x=e.detail?e.clientX-r.left:r.width/2,y=e.detail?e.clientY-r.top:r.height/2,n=document.createElement("span");
+  n.className="rip";n.style.cssText="width:"+d+"px;height:"+d+"px;left:"+(x-d/2)+"px;top:"+(y-d/2)+"px";b.appendChild(n);setTimeout(function(){n.remove()},650)}
+function unlock(){if(!AU.ctx)initAudio();else if(AU.ctx.state==="suspended"&&!document.hidden)AU.ctx.resume()}
+["pointerdown","click","touchend","keydown"].forEach(function(e){document.addEventListener(e,unlock,true)});
+document.addEventListener("visibilitychange",function(){if(!AU.ctx)return;if(document.hidden)AU.ctx.suspend();else AU.ctx.resume()});
+/* ===== END AUDIO ===== */
+function place(c){c.el.style.transform="translate("+c.x+"px,"+c.y+"px) rotate("+c.r+"deg)"}
+function toDesk(c,x,y){
+  if(c.slot>=0){if(slotCard[c.slot]===c)slotCard[c.slot]=null;c.slot=-1}
+  var W_=$("bgDesk").clientWidth;
+  c.el.classList.remove("in");$("bgDesk").appendChild(c.el);
+  c.x=Math.max(0,Math.min(W_-CW,x));c.y=Math.max(0,Math.min(deskH-c.el.offsetHeight,y));place(c)}
+function setSlot(c,i){
+  if(c.slot>=0&&slotCard[c.slot]===c)slotCard[c.slot]=null;
+  c.slot=i;slotCard[i]=c;c.el.classList.add("in");c.el.style.transform="";zones[i].appendChild(c.el)}
+function scatter(fly){
+  var D=$("bgDesk"),w=D.clientWidth;S.whoosh();
+  if(!fly){CW=cards[0].el.offsetWidth||CW;CHT=cards[0].el.offsetHeight||CHT}
+  var CH=CHT+26,cols=Math.min(5,Math.max(2,Math.floor(w/(CW-26)))),rows=Math.ceil(cards.length/cols),cw=w/cols,cell=sh(cards.map(function(_,i){return i}));
+  deskH=rows*CH+16;D.style.height=deskH+"px";
+  cards.forEach(function(c,i){
+    if(c.slot>=0){if(slotCard[c.slot]===c)slotCard[c.slot]=null;c.slot=-1}
+    c.el.classList.remove("in");D.appendChild(c.el);
+    if(fly)c.el.classList.add("fly");
+    var k=cell[i];
+    c.x=Math.max(0,Math.min(w-CW,(k%cols)*cw+Math.random()*Math.max(0,cw-CW)+Math.random()*16-8));
+    c.y=Math.max(0,Math.min(deskH-CHT,(k/cols|0)*CH+Math.random()*(CH-CHT)));
+    c.r=Math.random()*18-9;place(c)});
+  if(fly)setTimeout(function(){cards.forEach(function(c){c.el.classList.remove("fly")})},600)}
+function play(){selectedCard=null;
+  var pick=sh(LV[L].slice()).slice(0,20),tg=pick.slice(0,5);
+  clearTimeout(ct);mist=0;busy=false;drag=null;say("");$("bgL").textContent=LN[L];$("bgE").textContent=0;$("bgT").textContent="0:00";
+  $("bgTop").innerHTML=tg.map(function(x){return '<div class="slot" data-k="'+x.w+'"><div class="sh"><span class="u">'+x.u+'</span></div><div class="ans"></div></div>'}).join("");
+  slotsEl=[].slice.call($("bgTop").children);zones=slotsEl.map(function(s){return s.lastChild});slotCard=[null,null,null,null,null];
+  $("bgDesk").innerHTML=sh(pick.slice()).map(function(x,i){return '<div class="cw" data-k="'+x.w+'"><span class="paper p'+(i%3)+'">'+x.w+'</span></div>'}).join("");
+  cards=[].slice.call($("bgDesk").children).map(function(el){var c={el:el,slot:-1,x:0,y:0,r:0};el.c=c;return c});
+  R.dataset.s="game";scatter(false);T0=Date.now();clearInterval(tm);
+  tm=setInterval(function(){$("bgT").textContent=fmt((Date.now()-T0)/1000|0)},1000);
+}
+function schedule(){
+  clearTimeout(ct);S.swStop();slotsEl.forEach(function(s){s.classList.remove("chk")});
+  if(busy)return;
+  if(slotCard.some(function(c){return !c})){say("");return}
+  slotsEl.forEach(function(s){s.classList.add("chk")});say("Tekshirilmoqda...");S.swStart();ct=setTimeout(check,1500)}
+function check(){
+  if(busy||R.dataset.s!=="game")return;
+  slotsEl.forEach(function(s){s.classList.remove("chk")});
+  S.swStop();var ok=0;busy=true;
+  slotCard.forEach(function(c,i){var g=c.el.dataset.k===slotsEl[i].dataset.k;slotsEl[i].classList.add(g?"ok":"bad");if(g)ok++});
+  if(ok===5){clearInterval(tm);say("To'g'ri!");S.win(L===LN.length-1);var t=(Date.now()-T0)/1000|0,b=best(L);
+    setTimeout(function(){var last=L===LN.length-1,nb=$("bgNext");
+      $("bgWT").textContent=last?"Barakalla! Hamma darajalar tugadi":LN[L]+" darajasi tugadi!";
+      $("bgRes").textContent="Vaqt "+fmt(t)+", xatolar: "+mist+(!b||t<b?" — yangi rekord!":"");
+      nb.dataset.a=last?"play":"next";nb.textContent=last?"Boshidan boshlash":"Keyingi daraja: "+LN[L+1];
+      try{if(!b||t<b)localStorage.setItem(K+LN[L],t)}catch(e){}R.dataset.s="win"},800)}
+  else{S.bad();mist++;$("bgE").textContent=mist;say("Xato! So'zlar qayta sochildi");
+    setTimeout(function(){slotsEl.forEach(function(s){s.classList.remove("ok","bad")});scatter(true);busy=false;say("")},1400)}
+}
+function hover(x,y){slotsEl.forEach(function(s){var r=s.getBoundingClientRect();s.classList.toggle("hov",x>r.left&&x<r.right&&y>r.top&&y<r.bottom)})}
+function loop(){if(!drag||!vy){raf=0;return}window.scrollBy(0,vy);hover(drag.cx,drag.cy);raf=requestAnimationFrame(loop)}
+R.addEventListener("pointerdown",function(e){
+  var el=e.target.closest(".cw");
+  if(!el||busy||R.dataset.s!=="game"||e.button>0)return;
+  if(e.pointerType!=="mouse")return;
+  var r=el.getBoundingClientRect(),c=el.c;
+  if(c.slot>=0){R.appendChild(el);el.classList.remove("in")}
+  drag={c:c,dx:e.clientX-r.left,dy:e.clientY-r.top,w:r.width,h:r.height,from:c.slot,ox:c.x,oy:c.y,cx:0,cy:0,l:r.left,t:r.top};
+  el.classList.add("drag");el.classList.remove("fly");el.style.width=r.width+"px";el.style.left=r.left+"px";el.style.top=r.top+"px";
+  try{el.setPointerCapture(e.pointerId)}catch(_){}
+  clearTimeout(ct);S.swStop();S.pick();slotsEl.forEach(function(s){s.classList.remove("chk")});say("");e.preventDefault()});
+R.addEventListener("pointermove",function(e){
+  if(!drag)return;
+  drag.l=e.clientX-drag.dx;drag.t=e.clientY-drag.dy;
+  var el=drag.c.el;el.style.left=drag.l+"px";el.style.top=drag.t+"px";
+  drag.cx=drag.l+drag.w/2;drag.cy=drag.t+drag.h/2;hover(drag.cx,drag.cy);
+  vy=e.clientY<80?-14:(e.clientY>innerHeight-80?14:0);
+  if(vy&&!raf)raf=requestAnimationFrame(loop)});
+function drop(){
+  if(!drag)return;
+  var d=drag,c=d.c,el=c.el;drag=null;vy=0;
+  el.classList.remove("drag");el.style.width=el.style.left=el.style.top="";
+  var tgt=-1;slotsEl.forEach(function(s,i){var r=s.getBoundingClientRect();if(d.cx>r.left&&d.cx<r.right&&d.cy>r.top&&d.cy<r.bottom)tgt=i;s.classList.remove("hov")});
+  if(tgt>=0){
+    S.dropSlot();var o=slotCard[tgt];
+    if(o&&o!==c){if(d.from>=0)setSlot(o,d.from);else{toDesk(o,d.ox,d.oy)}}
+    setSlot(c,tgt);
+  }else{
+    S.dropDesk();var dr=$("bgDesk").getBoundingClientRect();toDesk(c,d.l-dr.left,d.t-dr.top)}
+  schedule();
+}
+R.addEventListener("pointerup",drop);R.addEventListener("pointercancel",drop);
+window.addEventListener("resize",function(){if(R.dataset.s!=="game"||!cards)return;var w=$("bgDesk").clientWidth;cards.forEach(function(c){if(c.slot<0){c.x=Math.min(c.x,w-CW);place(c)}})});
+var selectedCard=null;
+function tapChoose(el){if(busy||R.dataset.s!=="game")return;R.querySelectorAll('.cw.selected').forEach(function(n){n.classList.remove('selected')});selectedCard=el.c;el.classList.add('selected');say('So‘zni tanladingiz. Endi mos tarjima katagiga bosing.');}
+R.addEventListener('click',function(e){if(!matchMedia('(pointer:coarse)').matches)return;var c=e.target.closest('.cw');if(c){tapChoose(c);return;}var i=slotsEl?slotsEl.findIndex(function(s){return s.contains(e.target)}):-1;if(i>=0&&selectedCard&&!busy){var old=slotCard[i];if(old&&old!==selectedCard)toDesk(old,0,0);setSlot(selectedCard,i);selectedCard.el.classList.remove('selected');selectedCard=null;S.dropSlot();schedule();}});
+var cardObserver=new MutationObserver(function(){R.querySelectorAll('.cw').forEach(function(c){c.tabIndex=0;c.setAttribute('role','button');c.setAttribute('aria-label',c.textContent);});if(slotsEl)slotsEl.forEach(function(s,i){s.tabIndex=0;s.setAttribute('role','button');s.setAttribute('aria-label','Tarjima '+(i+1));});});cardObserver.observe(R,{childList:true,subtree:true});
+R.addEventListener('keydown',function(e){if(!['Enter',' '].includes(e.key)||busy||R.dataset.s!=='game')return;var c=e.target.closest('.cw');if(c){e.preventDefault();tapChoose(c);return;}var i=slotsEl?slotsEl.findIndex(function(s){return s===e.target}):-1;if(i>=0&&selectedCard){e.preventDefault();var old=slotCard[i];if(old&&old!==selectedCard)toDesk(old,0,0);setSlot(selectedCard,i);selectedCard.el.classList.remove('selected');selectedCard=null;S.dropSlot();schedule();}});
+R.addEventListener("click",function(e){
+  var t=e.target.closest("[data-a]");if(!t)return;var a=t.dataset.a;
+  ripple(t,e);
+  if(a==="sfx"){setSfx(!AU.ns);S.click();t.classList.add("pop");setTimeout(function(){t.classList.remove("pop")},400);return}
+  S.click();
+  if(a==="play"){L=0;play()}else if(a==="next"){L++;play()}else if(a==="menu")menu();else if(a==="how")R.dataset.s="how";else if(a==="exit")quit();else if(a==="check")check()});
+R.classList.toggle("nosfx",AU.ns);
+menu();
+})();
+</script>
+<div class="mahorat-game-credit">Made by Mukhammad Ali</div><script>(()=>{addEventListener('message',e=>{if(e.source!==parent||e.origin!==location.origin)return;const d=e.data;if(d?.type==='mahorat-rain:theme')document.documentElement.dataset.siteTheme=d.theme==='dark'?'dark':'light';if(d?.type==='mahorat-rain:language'&&['uz','ru','en'].includes(d.locale)){}});parent.postMessage({type:'mahorat-rain:ready'},location.origin)})();</script><script data-mahorat-exit-bridge>(()=>{document.addEventListener('click',e=>{if(!(e.target instanceof Element)||!e.target.closest("[data-a=\"exit\"]"))return;if(parent!==window)parent.postMessage({type:'mahorat-game:exit'},location.origin);});})();</script></body>
+</html>

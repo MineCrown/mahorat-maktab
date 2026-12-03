@@ -20,6 +20,7 @@ export default function Page() {
           </span>
         </button>
         <ul className={"havolalar"}>
+          <li><a href="loyihalar.html">Loyihalar</a></li>
           <li>
             <a href={"index.html"}>
               {"Asosiy"}
@@ -696,6 +697,7 @@ export default function Page() {
             {"Qo‘shimcha"}
           </strong>
           <ul>
+            <li><a href="loyihalar.html">Loyihalar</a></li>
             <li>
               <a href={"yangiliklar.html"}>
                 {"Yangiliklar"}

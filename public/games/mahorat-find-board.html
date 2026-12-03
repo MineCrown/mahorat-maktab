@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>mahorat find</title>
+<style>
+:root{--blue:#ffbf00;--mid:#d6a30a;--deep:#c49300;--ink:#6f5300;--sky:#ffefbf;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;height:100%;color:#ffffff;font-family:"Montserrat","Segoe UI",system-ui,sans-serif;overflow:hidden;background:radial-gradient(circle at 50% 25%,#ffce3a 0,#ffbf00 50%,#cc9900 100%);-webkit-tap-highlight-color:transparent;user-select:none}
+p{margin:0}
+#bg{position:fixed;inset:0;overflow:hidden;z-index:0;pointer-events:none}
+#bg svg{position:absolute;top:0;opacity:.12;animation:fall linear infinite}
+@keyframes fall{from{transform:translateY(-25vh) rotate(0)}to{transform:translateY(125vh) rotate(120deg)}}
+.screen{position:relative;z-index:1;display:none;min-height:100%;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:20px;text-align:center}
+.screen.on{display:flex;animation:scr .55s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes scr{from{opacity:0;transform:translateY(30px) scale(.94)}to{opacity:1;transform:none}}
+.logo{width:110px;overflow:visible;filter:drop-shadow(0 10px 18px rgba(90,68,0,.35));animation:bob 3.2s ease-in-out 1.2s infinite}
+.logo .tri,.logo .chev{transform-box:fill-box;transform-origin:center}
+.logo .tri{animation:triIn .8s cubic-bezier(.3,1.5,.5,1) .15s backwards}
+.logo .chev{animation:chevIn .8s cubic-bezier(.3,1.5,.5,1) .35s backwards}
+@keyframes triIn{from{transform:translateY(-120px) scale(.4);opacity:0}}
+@keyframes chevIn{from{transform:translateY(120px) scale(.4);opacity:0}}
+@keyframes bob{50%{transform:translateY(-10px)}}
+h1{margin:0;font-size:clamp(40px,12vw,64px);font-weight:900;letter-spacing:-.03em;display:flex;justify-content:center;text-shadow:0 5px 0 var(--ink)}
+h1 span{display:inline-block;animation:letter .7s cubic-bezier(.3,1.6,.5,1) backwards;animation-delay:calc(.5s + var(--i)*.06s)}
+@keyframes letter{from{transform:translateY(40px) rotate(-12deg) scale(.3);opacity:0}}
+.sub{opacity:.9;font-weight:600;max-width:300px;line-height:1.4;animation:scr .8s .9s backwards}
+.menu-btns{display:flex;flex-direction:column;gap:18px;margin-top:8px}
+.btn{position:relative;overflow:hidden;appearance:none;border:0;font:inherit;font-weight:800;font-size:19px;min-width:240px;padding:16px 28px;display:flex;align-items:center;justify-content:center;gap:12px;cursor:pointer;color:var(--blue);background:#ffffff;border-radius:20px;box-shadow:0 7px 0 #ffe69c,0 16px 26px rgba(90,68,0,.35);transition:transform .15s,box-shadow .15s;animation:btnIn .7s cubic-bezier(.3,1.5,.5,1) backwards}
+.btn svg{width:22px;height:22px;fill:currentColor}
+.btn::after{content:"";position:absolute;top:0;left:-70%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-20deg)}
+.btn:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 10px 0 #ffe69c,0 22px 30px rgba(90,68,0,.4)}
+.btn:hover::after{animation:shine .7s}
+.btn:active{transform:translateY(6px);box-shadow:0 1px 0 #ffe69c,0 4px 8px rgba(90,68,0,.3)}
+.btn.ghost{color:#ffffff;background:linear-gradient(#ffc61a,var(--deep));box-shadow:0 7px 0 var(--ink),0 16px 26px rgba(90,68,0,.35);border:2px solid rgba(255,255,255,.35)}
+.btn.ghost:hover{box-shadow:0 10px 0 var(--ink),0 22px 30px rgba(90,68,0,.4)}
+.btn.ghost:active{box-shadow:0 1px 0 var(--ink)}
+.btn.pulse{animation:btnIn .7s cubic-bezier(.3,1.5,.5,1) backwards,pulse 2s 1.5s infinite}
+.btn:focus-visible{outline:3px solid #ffffff;outline-offset:4px}
+@keyframes btnIn{from{transform:translateY(50px) scale(.7);opacity:0}}
+@keyframes shine{to{left:130%}}
+@keyframes pulse{50%{transform:scale(1.05)}}
+.menu-btns .btn:nth-child(2){animation-delay:.15s}
+.hud{display:flex;gap:10px;width:100%;max-width:380px}
+.chip{flex:1;background:rgba(255,255,255,.15);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.3);border-radius:16px;padding:8px 6px;font-weight:700;font-size:12px;display:flex;flex-direction:column;align-items:center;box-shadow:0 4px 0 rgba(110,83,0,.35)}
+.chip b{font-size:24px;font-weight:900;line-height:1.1}
+.pop{animation:popn .5s cubic-bezier(.3,1.8,.5,1)}
+@keyframes popn{40%{transform:scale(1.5)}}
+#msg{min-height:30px;font-weight:800;font-size:20px;text-shadow:0 2px 0 var(--ink)}
+.stage{position:relative;width:360px;height:230px;margin:6px 0 34px;flex:none;transform:scale(var(--s,1))}
+.stage.shake{animation:shake .5s}
+@keyframes shake{20%,60%{transform:scale(var(--s,1)) translateX(-12px)}40%,80%{transform:scale(var(--s,1)) translateX(12px)}}
+.tglow{position:absolute;left:-70px;right:-70px;top:130px;height:120px;background:radial-gradient(ellipse at 50% 60%,rgba(255,255,255,.35),transparent 70%)}
+.table{position:absolute;left:-34px;right:-34px;top:166px;height:72px;clip-path:polygon(7% 0,93% 0,100% 100%,0 100%);background:repeating-linear-gradient(115deg,rgba(255,255,255,.08) 0 14px,transparent 14px 28px),linear-gradient(#ffd452,#d6a30a);box-shadow:inset 0 3px 0 rgba(255,255,255,.75);animation:tIn .8s cubic-bezier(.3,1.4,.5,1) backwards}
+.table svg{position:absolute;left:50%;top:50%;width:35px;height:46px;transform:translate(-50%,-50%);opacity:.14}
+.tedge{position:absolute;left:-34px;right:-34px;top:238px;height:16px;border-radius:0 0 12px 12px;background:linear-gradient(#a87e00,#6f5300);box-shadow:0 16px 26px rgba(90,68,0,.45);animation:tIn .8s cubic-bezier(.3,1.4,.5,1) backwards}
+@keyframes tIn{from{transform:translateY(50px);opacity:0}}
+.lives{display:flex;gap:10px;height:30px}
+.lives svg{width:22px;height:30px;filter:drop-shadow(0 3px 0 rgba(110,83,0,.5));transition:.3s}
+.lives .lost{opacity:.25;filter:none}
+.lives .hit{animation:hit .6s}
+@keyframes hit{30%{transform:scale(1.7) rotate(-15deg)}}
+.slot{position:absolute;bottom:0;width:104px;height:150px;transition:left var(--t,.4s) ease-in-out}
+.shadow{position:absolute;left:-6px;right:-6px;bottom:-8px;height:18px;background:radial-gradient(ellipse,rgba(90,68,0,.5),transparent 70%)}
+.hop{position:absolute;inset:0}
+.hopA{animation:hopA var(--t,.4s) ease-in-out;z-index:5}
+.hopB{animation:hopB var(--t,.4s) ease-in-out}
+@keyframes hopA{50%{transform:translateY(-26px) scale(1.08)}}
+@keyframes hopB{50%{transform:translateY(8px) scale(.94)}}
+.cup{position:absolute;inset:0;z-index:2;border:0;background:none;padding:0;cursor:default;transition:transform .5s cubic-bezier(.3,1.5,.5,1),filter .2s;filter:drop-shadow(0 8px 6px rgba(90,68,0,.35))}
+.cup svg{width:100%;height:100%;display:block}
+.cup.up{transform:translateY(-100px) rotate(-6deg)}
+.cup.click{cursor:pointer}
+.cup.click:hover{transform:scale(1.06);filter:brightness(1.18) drop-shadow(0 0 14px rgba(255,255,255,.7))}
+.cup.drop{animation:drop .7s cubic-bezier(.3,1.4,.5,1) backwards;animation-delay:var(--d)}
+@keyframes drop{from{transform:translateY(-260px);opacity:0}}
+.cup.cheer{animation:cheer .6s ease-in-out 2;animation-delay:var(--d)}
+@keyframes cheer{50%{transform:translateY(-30px) rotate(5deg)}}
+.cup.sad{animation:sad .5s}
+@keyframes sad{25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
+.ball{position:absolute;left:50%;bottom:6px;width:46px;height:46px;margin-left:-23px;z-index:1;visibility:hidden}
+.ball.show{visibility:visible;animation:ballPop .6s cubic-bezier(.3,1.8,.5,1)}
+@keyframes ballPop{from{transform:translateY(40px) scale(.3)}60%{transform:translateY(-18px) scale(1.15)}}
+.next{display:none}.next.on{display:flex}
+#fx{position:fixed;inset:0;z-index:50;pointer-events:none;overflow:hidden}
+#fx i{position:absolute}
+#mute{position:fixed;z-index:60;right:14px;top:calc(env(safe-area-inset-top,0px) + 12px);width:46px;height:46px;border-radius:50%;border:2px solid rgba(255,255,255,.4);background:rgba(255,255,255,.18);backdrop-filter:blur(6px);color:#ffffff;cursor:pointer;display:grid;place-items:center;transition:transform .2s}
+#mute:hover{transform:scale(1.12) rotate(-8deg)}
+#mute svg{width:22px;height:22px;fill:#ffffff}
+#mute .x{display:none}#mute.off .x{display:block}#mute.off .w{display:none}
+.wave{animation:wave 1.6s ease-in-out infinite;transform-origin:50% 90%}
+@keyframes wave{25%{transform:rotate(-14deg)}75%{transform:rotate(14deg)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01s!important}}
+</style>
+<style>html,body{max-width:100%;overflow-x:clip}button:focus-visible{outline:3px solid #ffe083;outline-offset:4px}.mahorat-game-credit{position:fixed;bottom:6px;left:50%;transform:translateX(-50%);z-index:9999;max-width:90%;white-space:nowrap;font:11px/1.5 system-ui,sans-serif;color:#ffffff;background:#6d5307c9;padding:4px 11px;border-radius:99px;pointer-events:none}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}@media(max-width:767px){body{background-attachment:scroll}.mahorat-game-credit{font-size:10px}.chip{backdrop-filter:none}canvas{touch-action:manipulation}}</style><style data-mahorat-theme>
+ body{color:#39280d}h1,h2,.title,.ttl,.sub,.subtitle,.best,.hint{color:#39280d;text-shadow:none}.mahorat-game-credit{background:#4c320de6;color:#fff9e9}
+ #menu,#start,#bye,.m,.h,.x{box-sizing:border-box}button:focus-visible{outline:3px solid #713e09;outline-offset:4px}
+ .btn,.ghost,.primary,.secondary{background:#fff9e9;color:#452e0e;border:1px solid #8b5b2640;box-shadow:0 5px 0 #bb831f40;max-width:calc(100vw - 32px)}
+ .btn:hover,.ghost:hover,.primary:hover,.secondary:hover{background:#fff;box-shadow:0 7px 0 #bb831f40}
+ .langs button{color:#452e0e}.langs button.on{background:#51340f;color:white}#mahorat{color:#39280d}#mahorat .btn{color:#39280d;background:#fff7df}#mahorat .how{background:#fff7df;color:#39280d}
+ #menu .logo.hero,#start>.logo{width:96px;height:112px;margin:0;filter:none}#menu h1{line-height:1.08}
+ #bg,#bgf,.fx{opacity:.35}
+ @media(max-height:650px){.screen.on,#start,#bye{padding-block:16px;gap:10px}#menu .logo.hero,#start>.logo{width:62px;height:72px}.btn,.ghost{padding:10px 20px}.screen h1{font-size:36px}}
+ </style><style>.btn.ghost{background:#65420f;color:#fff9ed;border-color:#65420f}.btn.ghost:hover{background:#4e320a}</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="cg" x1="0" x2="1"><stop offset="0" stop-color="#ffca2b"/><stop offset=".45" stop-color="#d6a30a"/><stop offset="1" stop-color="#9c7500"/></linearGradient>
+<radialGradient id="bgr" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#ffeeb9"/></radialGradient>
+</defs></svg>
+<div id="bg"></div><div id="fx"></div>
+<button id="mute" aria-label="Ovoz"><svg viewBox="0 0 24 24"><path class="w" d="M3 9v6h4l5 4V5L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/><path class="x" d="M3 9v6h4l5 4V5L7 9H3zm12.6 1.4L14.2 12l1.4 1.6-1.2 1.2L13 13.2l-1.4 1.6-1.2-1.2L11.8 12l-1.4-1.6 1.2-1.2L13 10.8l1.4-1.6z"/></svg></button>
+
+<section class="screen on" id="menu">
+  <div id="logoM"></div>
+  <h1 id="title" aria-label="mahorat find"></h1>
+  <p class="sub">Shar qaysi stakan ostida? Topib ko'ring!</p>
+  <div class="menu-btns">
+    <button class="btn pulse" id="play"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>O'ynash</button>
+    <button class="btn ghost" id="quit"><svg viewBox="0 0 24 24"><path d="M10 3h9a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-9v-2h9V5h-9V3zm-1.5 5.5L13 12l-4.5 3.5V13H3v-2h5.5V8.5z"/></svg>Chiqish</button>
+  </div>
+</section>
+
+<section class="screen" id="game">
+  <div class="hud">
+    <div class="chip">Hisob<b id="score">0</b></div>
+    <div class="chip">Daraja<b id="level">1</b></div>
+    <div class="chip">Rekord<b id="best">0</b></div>
+  </div>
+  <div class="lives" id="lives"></div>
+  <div id="msg"></div>
+  <div class="stage" id="stage"></div>
+  <button class="btn next" id="next"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg><span id="nextT">Keyingi daraja</span></button>
+  <button class="btn ghost" id="toMenu"><svg viewBox="0 0 24 24"><path d="M12 3l9 8h-3v9h-4v-6h-4v6H6v-9H3z"/></svg>Menyu</button>
+</section>
+
+<section class="screen" id="bye">
+  <div id="logoB" class="wave"></div>
+  <h1>Xayr!</h1>
+  <p class="sub">Yana kutib qolamiz.</p>
+  <button class="btn" id="back"><svg viewBox="0 0 24 24"><path d="M12 3l9 8h-3v9h-4v-6h-4v6H6v-9H3z"/></svg>Menyuga qaytish</button>
+</section>
+
+<script>
+const $=id=>document.getElementById(id);
+
+const logo=(cls='logo',fill='#ffffff')=>`<svg class="${cls}" viewBox="0 0 240 280" fill="${fill}"><image href="/img/mahorat-logo-no-BG.png" width="240" height="280" preserveAspectRatio="xMidYMid meet"/></svg>`;
+$('logoM').innerHTML=logo();$('logoB').innerHTML=logo();
+$('title').innerHTML=[...'mahorat find'].map((c,i)=>`<span style="--i:${i}">${c===' '?'&nbsp;&nbsp;':c}</span>`).join('');
+// fon
+const bg=$('bg');
+for(let i=0;i<14;i++){const s=30+Math.random()*70;bg.insertAdjacentHTML('beforeend',`<svg viewBox="0 0 240 280" fill="#ffffff" style="left:${Math.random()*100}%;width:${s}px;animation-duration:${14+Math.random()*18}s;animation-delay:-${Math.random()*30}s"><image href="/img/mahorat-logo-no-BG.png" width="240" height="280" preserveAspectRatio="xMidYMid meet"/></svg>`)}
+
+// ---- Ovozlar (WebAudio) ----
+let AC,muted=false;
+const ac=()=>{if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==='suspended')AC.resume();return AC};
+function tone(f,d=.12,type='sine',v=.15,when=0,slide=0){const a=ac();if(!a||muted)return;const t=a.currentTime+when,o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(30,f+slide),t+d);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d+.02)}
+function noise(d=.15,v=.08,f0=300,f1=2000){const a=ac();if(!a||muted)return;const n=a.sampleRate*d,b=a.createBuffer(1,n,a.sampleRate),x=b.getChannelData(0);for(let i=0;i<n;i++)x[i]=Math.random()*2-1;const s=a.createBufferSource(),fl=a.createBiquadFilter(),g=a.createGain(),t=a.currentTime;s.buffer=b;fl.type='bandpass';fl.Q.value=2;fl.frequency.setValueAtTime(f0,t);fl.frequency.exponentialRampToValueAtTime(f1,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(fl);fl.connect(g);g.connect(a.destination);s.start()}
+const SFX={
+ hover:()=>tone(900,.05,'sine',.04),
+ click:()=>{tone(520,.07,'square',.07);tone(780,.09,'square',.06,.05)},
+ start:()=>[523,659,784,1047].forEach((f,i)=>tone(f,.2,'triangle',.14,i*.08)),
+ drop:()=>tone(160,.18,'sine',.22,0,-90),
+ lift:()=>{tone(380,.18,'sine',.14,0,500);noise(.12,.05,800,3000)},
+ swap:()=>noise(.2,.08,250,1800),
+ ready:()=>{tone(784,.1,'triangle',.14);tone(1175,.2,'triangle',.14,.1)},
+ win:()=>[523,659,784,1047,1319].forEach((f,i)=>tone(f,.25,'triangle',.15,i*.09)),
+ lose:()=>[392,330,262,196].forEach((f,i)=>tone(f,.28,'sawtooth',.09,i*.14,-20))
+};
+const sfx=n=>{try{SFX[n]()}catch(e){}};
+$('mute').onclick=e=>{muted=!muted;$('mute').classList.toggle('off',muted);if(!muted)sfx('click')};
+let lastHover=0;const HS='.btn,.cup.click';
+document.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const el=e.target.closest(HS);if(!el)return;const rt=e.relatedTarget,from=rt&&rt.closest?rt.closest(HS):null;if(from===el)return;const n=Date.now();if(n-lastHover<300)return;lastHover=n;sfx('hover')});
+document.addEventListener('click',e=>{if(e.target.closest('.btn'))sfx('click')});
+
+// ---- Ekranlar ----
+function show(n){['menu','game','bye'].forEach(s=>$(s).classList.toggle('on',s===n))}
+
+// ---- O'yin ----
+const GAP=128,POS=[0,GAP,2*GAP];
+let level=1,score=0,best=0,order=[0,1,2],ballCup=0,busy=true,token=0,lives=3,over=false;
+try{best=+localStorage.getItem('mahorat-best')||0}catch(e){}
+$('best').textContent=best;
+const cupSVG=`<svg viewBox="0 0 104 150" aria-hidden="true"><polygon points="20,0 84,0 104,150 0,150" fill="url(#cg)"/><polygon points="26,6 40,6 28,144 12,144" fill="#ffffff" opacity=".16"/><polygon points="20,0 84,0 86,18 18,18" fill="#ffffff" opacity=".18"/><polygon points="3,132 101,132 104,150 0,150" fill="#ffe69c"/><svg x="34" y="46" width="36" height="48" viewBox="0 0 240 280" fill="#ffffff"><image href="/img/mahorat-logo-no-BG.png" width="240" height="280" preserveAspectRatio="xMidYMid meet"/></svg></svg>`;
+const ballSVG=`<svg viewBox="0 0 46 46"><circle cx="23" cy="23" r="23" fill="url(#bgr)"/><svg x="13" y="9" width="20" height="28" viewBox="0 0 240 280" fill="#ffbf00"><image href="/img/mahorat-logo-no-BG.png" width="240" height="280" preserveAspectRatio="xMidYMid meet"/></svg></svg>`;
+const stage=$('stage'),slots=[];
+stage.insertAdjacentHTML('afterbegin',`<div class="tglow"></div><div class="table"><svg viewBox="0 0 240 280" fill="#ffffff"><image href="/img/mahorat-logo-no-BG.png" width="240" height="280" preserveAspectRatio="xMidYMid meet"/></svg></div><div class="tedge"></div>`);
+for(let i=0;i<3;i++){const s=document.createElement('div');s.className='slot';s.innerHTML=`<div class="shadow"></div><div class="hop"><div class="ball">${ballSVG}</div><button class="cup" aria-label="Stakan ${i+1}">${cupSVG}</button></div>`;s.style.left=POS[i]+'px';stage.appendChild(s);slots.push(s)}
+const cupOf=i=>slots[i].querySelector('.cup'),ballOf=i=>slots[i].querySelector('.ball'),hopOf=i=>slots[i].querySelector('.hop');
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const layout=()=>slots.forEach((s,i)=>s.style.left=POS[order.indexOf(i)]+'px');
+const clickable=on=>slots.forEach((_,i)=>cupOf(i).classList.toggle('click',on));
+function renderLives(anim){$('lives').innerHTML=[0,1,2].map(i=>`<svg viewBox="0 0 240 280" class="${i>=lives?'lost'+(anim&&i===lives?' hit':''):''}"><image href="/img/mahorat-logo-no-BG.png" width="240" height="280"/></svg>`).join('')}
+renderLives();
+function setMsg(t){const m=$('msg');m.textContent=t;m.classList.remove('pop');void m.offsetWidth;m.classList.add('pop')}
+function bump(id,v){const e=$(id);e.textContent=v;e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop')}
+function fit(){stage.style.setProperty('--s',Math.min(1,(innerWidth-24)/376))}
+addEventListener('resize',fit);fit();
+
+function confetti(){const L=$('fx');for(let i=0;i<44;i++){const p=document.createElement('i'),s=9+Math.random()*12,a=Math.random()*6.28,r=120+Math.random()*240;p.style.cssText=`left:50%;top:55%;width:${s}px;height:${s}px;background:${['#ffffff','#ffefbf','#ffdf7f'][i%3]};clip-path:${i%2?'polygon(0 0,100% 0,50% 100%)':'polygon(0 0,50% 40%,100% 0,100% 50%,50% 100%,0 50%)'}`;L.appendChild(p);p.animate([{transform:'translate(-50%,-50%) scale(.3)',opacity:1},{transform:`translate(${Math.cos(a)*r}px,${Math.sin(a)*r-120}px) rotate(${Math.random()*500}deg) scale(1)`,opacity:1,offset:.55},{transform:`translate(${Math.cos(a)*r*1.1}px,${Math.sin(a)*r+260}px) rotate(900deg) scale(.7)`,opacity:0}],{duration:1500+Math.random()*700,easing:'cubic-bezier(.2,.7,.3,1)'}).onfinish=()=>p.remove()}}
+
+async function round(){
+  const my=++token;busy=true;clickable(false);
+  $('next').classList.remove('on');bump('level',level);bump('score',score);
+  order=[0,1,2];slots.forEach(s=>s.style.setProperty('--t','.4s'));layout();
+  slots.forEach((_,i)=>{const c=cupOf(i);c.classList.remove('up','cheer','sad','drop');ballOf(i).classList.remove('show');void c.offsetWidth;c.style.setProperty('--d',i*.12+'s');c.classList.add('drop');setTimeout(sfx,i*120+250,'drop')});
+  ballCup=Math.floor(Math.random()*3);
+  setMsg("Sharga qarang!");
+  await wait(1000);if(my!==token)return;
+  ballOf(ballCup).classList.add('show');cupOf(ballCup).classList.add('up');sfx('lift');
+  await wait(1300);if(my!==token)return;
+  cupOf(ballCup).classList.remove('up');sfx('drop');
+  await wait(500);ballOf(ballCup).classList.remove('show');if(my!==token)return;
+  setMsg("Aralashtirilmoqda...");
+  const dur=Math.max(.16,.46-level*.04),swaps=Math.min(4+level*2,18);
+  slots.forEach(s=>s.style.setProperty('--t',dur+'s'));
+  for(let n=0;n<swaps;n++){
+    const a=Math.floor(Math.random()*3);let b=Math.floor(Math.random()*3);while(b===a)b=Math.floor(Math.random()*3);
+    const ia=order.indexOf(a),ib=order.indexOf(b);order[ia]=b;order[ib]=a;
+    const ha=hopOf(a),hb=hopOf(b);ha.classList.remove('hopA');hb.classList.remove('hopB');void ha.offsetWidth;ha.classList.add('hopA');hb.classList.add('hopB');
+    layout();sfx('swap');
+    await wait(dur*1000+60);if(my!==token)return;
+  }
+  slots.forEach((_,i)=>{hopOf(i).classList.remove('hopA','hopB')});
+  setMsg("Shar qaysi stakan ostida?");sfx('ready');
+  clickable(true);busy=false;
+}
+
+function pick(i){
+  if(busy)return;busy=true;clickable(false);
+  cupOf(i).classList.add('up');ballOf(ballCup).classList.add('show');sfx('lift');
+  if(i===ballCup){
+    score++;level++;
+    if(score>best){best=score;bump('best',best);try{localStorage.setItem('mahorat-best',best)}catch(e){}}
+    bump('score',score);setMsg("Barakalla! Topdingiz!");
+    setTimeout(()=>{sfx('win');confetti();slots.forEach((_,k)=>{const c=cupOf(k);if(k!==i){c.style.setProperty('--d',k*.1+'s');c.classList.add('cheer')}})},350);
+    $('nextT').textContent="Keyingi daraja";
+  }else{
+    cupOf(ballCup).classList.add('up');lives--;renderLives(true);
+    setTimeout(()=>{sfx('lose');stage.classList.remove('shake');void stage.offsetWidth;stage.classList.add('shake')},350);
+    if(lives>0){setMsg("Xato! Qolgan jonlar: "+lives);$('nextT').textContent="Davom etish"}
+    else{over=true;setMsg(score>0&&score>=best?"O'yin tugadi! Yangi rekord!":"O'yin tugadi!");$('nextT').textContent="Qayta o'ynash"}
+  }
+  setTimeout(()=>$('next').classList.add('on'),900);
+}
+slots.forEach((_,i)=>cupOf(i).addEventListener('click',()=>pick(i)));
+
+$('play').onclick=()=>{ac();level=1;score=0;lives=3;over=false;renderLives();sfx('start');show('game');round()};
+$('next').onclick=()=>{if(over){level=1;score=0;lives=3;over=false;renderLives()}round()};
+$('toMenu').onclick=()=>{token++;show('menu')};
+$('quit').onclick=()=>{show('bye');};
+$('back').onclick=()=>show('menu');
+</script>
+<div class="mahorat-game-credit">Made by Mukhammad Ali</div><script>(()=>{addEventListener('message',e=>{if(e.source!==parent||e.origin!==location.origin)return;const d=e.data;if(d?.type==='mahorat-rain:theme')document.documentElement.dataset.siteTheme=d.theme==='dark'?'dark':'light';if(d?.type==='mahorat-rain:language'&&['uz','ru','en'].includes(d.locale)){}});parent.postMessage({type:'mahorat-rain:ready'},location.origin)})();</script><script data-mahorat-exit-bridge>(()=>{document.addEventListener('click',e=>{if(!(e.target instanceof Element)||!e.target.closest("#quit"))return;if(parent!==window)parent.postMessage({type:'mahorat-game:exit'},location.origin);});})();</script></body>
+</html>
