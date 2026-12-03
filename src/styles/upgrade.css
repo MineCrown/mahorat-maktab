@@ -48,3 +48,17 @@ html[data-mavzu='tungi'] .qahramon .qahramon-badge,html[data-mavzu='tungi'] .mav
 .support-dialog{scrollbar-width:none}.support-dialog::-webkit-scrollbar{display:none;width:0;height:0}
 .application-form .form-submit{background:#b84b08;color:#fff;font-weight:600}.application-form .form-submit:hover:not(:disabled){background:#9d3f06}.application-form .form-submit .ui-icon{color:inherit;width:18px;height:18px}
 .oyoq .oyoq-ustun:nth-child(2)>strong,.oyoq .oyoq-ustun:nth-child(3)>strong{font-size:22px;line-height:1.4}.oyoq .oyoq-ustun:nth-child(2) a,.oyoq .oyoq-ustun:nth-child(3) a{font-size:19px;line-height:1.65}.oyoq .oyoq-ustun:nth-child(2) ul,.oyoq .oyoq-ustun:nth-child(3) ul{gap:12px}
+
+/* Education copy and photography retain their natural proportions. */
+.education-hero .ichki-qahramon-panjarasi{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:clamp(32px,4vw,64px);align-items:center}
+.education-hero .ichki-qahramon-matn{min-width:0}
+.education-hero h1{font-size:clamp(30px,3.1vw,46px);line-height:1.16;letter-spacing:-.035em;margin:0 0 24px;text-wrap:balance}
+.education-hero .ichki-qahramon-matn>p{font-size:clamp(17px,1.3vw,20px);line-height:1.75;max-width:58ch;margin:0}
+.education-hero .ichki-qahramon-rasm{min-width:0;margin:0;transform:none}
+.education-hero .ichki-qahramon-rasm::before{display:none}
+.education-hero .ichki-qahramon-rasm img{display:block;width:100%;height:auto;min-height:0;max-height:none;aspect-ratio:16/9;object-fit:contain;transform:none;border-radius:24px}
+.narx-grant-boshi{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;margin-bottom:32px}
+.narx-grant-boshi>div{min-width:0}
+.narx-grant-boshi h2{margin:18px 0 0;font-size:clamp(28px,2.8vw,42px);line-height:1.2;text-wrap:balance}
+.narx-grant-boshi>p{max-width:60ch;margin:0;font-size:clamp(17px,1.3vw,20px);line-height:1.75}
+@media(max-width:840px){.education-hero .ichki-qahramon-panjarasi,.narx-grant-boshi{grid-template-columns:minmax(0,1fr)!important;gap:28px}.education-hero h1{margin-bottom:18px}.education-hero .ichki-qahramon-rasm img{border-radius:20px}.narx-grant-boshi{text-align:left}}

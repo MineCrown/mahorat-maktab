@@ -60,7 +60,7 @@ export default function Page() {
     </div>
   </header>
   <main className={"asosiy-qism"}>
-    <section className={"ichki-qahramon"}>
+    <section className={"ichki-qahramon education-hero"}>
       <div className={"konteyner ichki-qahramon-panjarasi"}>
         <div className={"ichki-qahramon-matn"}>
           <h1>

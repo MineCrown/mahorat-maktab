@@ -244,7 +244,7 @@ function sonlarniJonlantirish() {
 }
 
 function jonlanishBelgilariniTaqsimlash() {
-  const chapdagilar = document.querySelectorAll('.qahramon-matn, .ichki-qahramon-matn, .bolim-boshi');
+  const chapdagilar = document.querySelectorAll('.qahramon-matn, .ichki-qahramon-matn');
   const ongdagilar = document.querySelectorAll('.qahramon-rasm, .ichki-qahramon-rasm, .jadval-qobiq');
   const kichiklar = document.querySelectorAll('.ustma-karta, .qator-chip, .oyoq-pastki');
 
