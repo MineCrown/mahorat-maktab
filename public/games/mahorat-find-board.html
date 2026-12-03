@@ -48,7 +48,7 @@ h1 span{display:inline-block;animation:letter .7s cubic-bezier(.3,1.6,.5,1) back
 .chip b{font-size:24px;font-weight:900;line-height:1.1}
 .pop{animation:popn .5s cubic-bezier(.3,1.8,.5,1)}
 @keyframes popn{40%{transform:scale(1.5)}}
-#msg{min-height:30px;font-weight:800;font-size:20px;text-shadow:0 2px 0 var(--ink)}
+#msg{min-height:32px;max-width:100%;padding:0 12px;font-weight:600;font-size:clamp(18px,4.8vw,22px);line-height:1.45;text-align:center;color:#39280d;text-shadow:none}
 .stage{position:relative;width:360px;height:230px;margin:6px 0 34px;flex:none;transform:scale(var(--s,1))}
 .stage.shake{animation:shake .5s}
 @keyframes shake{20%,60%{transform:scale(var(--s,1)) translateX(-12px)}40%,80%{transform:scale(var(--s,1)) translateX(12px)}}
@@ -254,3 +254,4 @@ $('back').onclick=()=>show('menu');
 </script>
 <div class="mahorat-game-credit">Made by Mukhammad Ali</div><script>(()=>{addEventListener('message',e=>{if(e.source!==parent||e.origin!==location.origin)return;const d=e.data;if(d?.type==='mahorat-rain:theme')document.documentElement.dataset.siteTheme=d.theme==='dark'?'dark':'light';if(d?.type==='mahorat-rain:language'&&['uz','ru','en'].includes(d.locale)){}});parent.postMessage({type:'mahorat-rain:ready'},location.origin)})();</script><script data-mahorat-exit-bridge>(()=>{document.addEventListener('click',e=>{if(!(e.target instanceof Element)||!e.target.closest("#quit"))return;if(parent!==window)parent.postMessage({type:'mahorat-game:exit'},location.origin);});})();</script></body>
 </html>
+
