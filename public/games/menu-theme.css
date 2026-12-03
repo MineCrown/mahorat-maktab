@@ -5,10 +5,43 @@
 #menu.screen .btn,#menu.screen .ghost,#menu.screen .primary,#menu.screen .secondary,#start.scr .btn,#mahorat .m .btn{background:#fffdf7;color:#342713;border:1px solid #ddc795;box-shadow:0 4px 0 #dbc39355}
 #menu.screen #play,#start.scr #go1,#mahorat .m .btn.pri{background:#ffd45c;color:#342713;border-color:#dba82c}
 #menu.screen button:hover,#start.scr .btn:hover,#mahorat .m .btn:hover{background:#ffe8a2}
-#menu:not(.screen){background:linear-gradient(135deg,#fff8e8ee,#ffe8b5ee)}
+body[data-game="rain"] #menu{background:linear-gradient(135deg,#fff8e8ee,#ffe8b5ee)}
 #panel{background:#fffdf8;color:#342713;border:1px solid #ead9b5;box-shadow:0 20px 65px #94642124}
 #panel h1,#panel h2,#panel p,#panel b,#panel td{color:#342713;opacity:1}
 #panel button.o,#panel .lg button{background:#fff;color:#342713;border:1px solid #d9c79e}
 #panel button.o.p,#panel .lg button.on{background:#ffd45c;color:#342713;border-color:#dba82c}
 #panel button:hover{background:#ffedb6;filter:none}
 #panel button:focus-visible{outline:3px solid #a15a10;outline-offset:3px}
+
+/* Gameplay surfaces use the same legible palette as their menus. */
+body[data-game=sentence],body[data-game=memory],body[data-game=word] #mahorat{background:linear-gradient(145deg,#fff8e7,#ffe9b2);color:#342713}
+body[data-game=sentence] .card,body[data-game=sentence] .pill,body[data-game=memory] .stat,body[data-game=word] .stat{background:#fffdf7;border:1px solid #d9c79e;color:#342713}
+body[data-game=sentence] #ans{background:#fffdf7;border-color:#c6a86c;color:#342713}
+body[data-game=sentence] #ans.empty:before{opacity:1;color:#705b36;font-weight:600}
+body[data-game=sentence] .tile{color:#342713;background:#fff;border:1px solid #d9c79e;box-shadow:0 3px 0 #d4bc8a}
+body[data-game=sentence] .tile.ok{background:#d9f4df;color:#175b2a;border-color:#70ae7e}
+body[data-game=sentence] .tile.x{background:#ffe3e6;color:#9f1f33}
+body[data-game=sentence] .tile.rev{background:#ffe29a;color:#49300b}
+body[data-game=sentence] #menu,body[data-game=sentence] #mute,body[data-game=sentence] .cnt button{background:#fffdf7;color:#342713;border-color:#c6a86c}
+body[data-game=sentence] #menu svg{stroke:currentColor}
+body[data-game=sentence] .cnt button.on{background:#ffd45c;color:#342713}
+body[data-game=sentence] .bar{background:#e4d5b5}body[data-game=sentence] #fill{background:#a9690b}
+body[data-game=sentence] .btn:disabled{opacity:1;background:#eee5d3;color:#786b52;border:1px solid #d5c8ad;box-shadow:none}
+body[data-game=sentence] .top .logo{width:30px;height:36px;flex-shrink:0;background:#fff;border-radius:6px;padding:2px}
+body[data-game=memory] .back{background:#fffaf0;color:#573b14;border-color:#d1b36e;box-shadow:0 3px 0 #c9ac6c}
+body[data-game=memory] .back svg{width:56%;max-height:65%;filter:none}
+body[data-game=memory] .front{color:#342713;border-color:#d1b36e;box-shadow:0 3px 0 #c9ac6c}
+body[data-game=memory] .front svg{width:60%}
+body[data-game=memory] .box h2,body[data-game=memory] .box .ghost{color:#573b14}
+body[data-game=memory] .box .btn{background:#ffd45c;color:#342713}
+body[data-game=memory] .screen{padding-bottom:48px}
+body[data-game=word] .desk{background:#f4e3ba;color:#342713;border:1px solid #d9c79e;padding-bottom:48px}
+body[data-game=word] .hint{color:#574625;opacity:1}
+body[data-game=word] .paper,body[data-game=word] .slot{color:#342713}
+body[data-game=word] .bar b svg{width:30px;height:36px;background:#fffaf0;border-radius:6px}
+body[data-game=word] #mahorat .sm{background:#fffaf0;color:#342713;border:1px solid #c6a86c}
+body[data-game=sentence] .scr{padding-bottom:48px}
+body[data-game=memory] .snd,body[data-game=find] #mute{color:#49300b;background:#fffaf0;border-color:#c6a86c}
+/* Keep click targets stationary; decoration may animate without moving controls. */
+body[data-game=word] #mahorat .btn,body[data-game=sentence] #go1,body[data-game=find] .btn{animation:none}
+

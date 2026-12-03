@@ -108,12 +108,12 @@ body::before{content:"";position:fixed;inset:0;background:url("/img/mahorat-logo
  #bg,#bgf,.fx{opacity:.35}
  @media(max-height:650px){.screen.on,#start,#bye{padding-block:16px;gap:10px}#menu .logo.hero,#start>.logo{width:62px;height:72px}.btn,.ghost{padding:10px 20px}.screen h1{font-size:36px}}
  </style><style>.btn.ghost{background:#65420f;color:#fff9ed;border-color:#65420f}.btn.ghost:hover{background:#4e320a}</style><link rel="stylesheet" href="/games/menu-theme.css"></head>
-<body>
+<body data-game="memory">
 
 <button class="snd" id="snd" aria-label="Sound" aria-pressed="true"><svg viewBox="0 0 24 24"><path class="sp" d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="w1" d="M15.5 9a4 4 0 0 1 0 6"/><path class="w2" d="M18.3 6.3a8 8 0 0 1 0 11.4"/><path class="x" d="M15.5 9.5l5 5M20.5 9.5l-5 5"/></svg></button>
 
 <section class="screen on" id="menu">
-  <svg class="logo hero" viewBox="0 0 240 280"><image href="/img/mahorat-logo-no-BG.png" width="240" height="280" preserveAspectRatio="xMidYMid meet"/></svg>
+  <svg class="logo hero" viewBox="35 40 170 200"><image href="/img/mahorat-logo-no-BG.png" width="240" height="280" preserveAspectRatio="xMidYMid meet"/></svg>
   <h1 aria-label="Mahorat"><span style="--i:0">M</span><span style="--i:1">A</span><span style="--i:2">H</span><span style="--i:3">O</span><span style="--i:4">R</span><span style="--i:5">A</span><span style="--i:6">T</span></h1>
   <p class="sub" data-i="tagline"></p>
   <button class="btn" id="play" data-i="play"></button>
@@ -144,7 +144,7 @@ body::before{content:"";position:fixed;inset:0;background:url("/img/mahorat-logo
 </section>
 
 <section class="screen" id="bye">
-  <svg class="logo hero" viewBox="0 0 240 280"><image href="/img/mahorat-logo-no-BG.png" width="240" height="280" preserveAspectRatio="xMidYMid meet"/></svg>
+  <svg class="logo hero" viewBox="35 40 170 200"><image href="/img/mahorat-logo-no-BG.png" width="240" height="280" preserveAspectRatio="xMidYMid meet"/></svg>
   <h2 data-i="thanks"></h2>
   <p class="sub" data-i="seeYou"></p>
   <button class="btn" data-go="menu" data-i="comeBack"></button>
@@ -152,7 +152,7 @@ body::before{content:"";position:fixed;inset:0;background:url("/img/mahorat-logo
 
 <div class="modal" id="win">
   <div class="box">
-    <svg class="logo" viewBox="0 0 240 280"><image href="/img/mahorat-logo-no-BG.png" width="240" height="280" preserveAspectRatio="xMidYMid meet"/></svg>
+    <svg class="logo" viewBox="35 40 170 200"><image href="/img/mahorat-logo-no-BG.png" width="240" height="280" preserveAspectRatio="xMidYMid meet"/></svg>
     <h2 data-i="win"></h2>
     <p id="winText"></p>
     <p class="thanks"><span data-i="thanks"></span><br><span data-i="seeYou"></span></p>
@@ -168,7 +168,7 @@ ru:{tagline:"Игра на память",play:"Играть",lang:"Язык",cho
 uz:{tagline:"Xotira o'yini",play:"O'ynash",lang:"Til",choose:"Qiyinlikni tanlang",easy:"Oson",medium:"O'rta",hard:"Qiyin",pairs:"juft",back:"Orqaga",moves:"Yurish",time:"Vaqt",best:"Rekord",restart:"Qaytadan",win:"Ajoyib!",again:"Yana o'ynash",menuBtn:"Menyuga",exit:"Chiqish",thanks:"O'yin uchun rahmat!",seeYou:"Yana ko'rishamiz!",comeBack:"Qaytish",winText:(m,t)=>`Barcha juftliklar ${m} yurishda, vaqt ${t}`},
 en:{tagline:"Memory game",play:"Play",lang:"Language",choose:"Choose difficulty",easy:"Easy",medium:"Medium",hard:"Hard",pairs:"pairs",back:"Back",moves:"Moves",time:"Time",best:"Best",restart:"Restart",win:"Great job!",again:"Play again",menuBtn:"Menu",exit:"Exit",thanks:"Thanks for playing!",seeYou:"See you again!",comeBack:"Come back",winText:(m,t)=>`All pairs found in ${m} moves, time ${t}`}
 };
-const LOGO='<svg class="logo" viewBox="0 0 240 280"><image href="/img/mahorat-logo-no-BG.png" width="240" height="280" preserveAspectRatio="xMidYMid meet"/></svg>';
+const LOGO='<svg class="logo" viewBox="35 40 170 200"><image href="/img/mahorat-logo-no-BG.png" width="240" height="280" preserveAspectRatio="xMidYMid meet"/></svg>';
 const ITEMS=['LOGO','📚','📓','👔','🎒','✏️','📐','🔔','🌍','🧮','✂️','🎓'];
 const LEVELS={easy:6,medium:8,hard:12};
 const COLS={easy:4,medium:4,hard:6};
