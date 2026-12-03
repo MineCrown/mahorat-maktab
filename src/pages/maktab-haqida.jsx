@@ -20,7 +20,6 @@ export default function Page() {
           </span>
         </button>
         <ul className={"havolalar"}>
-          <li><a href="loyihalar.html">Loyihalar</a></li>
           <li>
             <a href={"index.html"}>
               {"Asosiy"}
@@ -46,6 +45,8 @@ export default function Page() {
               {"Aloqa"}
             </a>
           </li>
+        
+          <li><a href="loyihalar.html">Loyihalar</a></li>
         </ul>
         <div className={"ong-amallar"}>
           <button className={"mavzu-tugma"} type={"button"} aria-label={"Tungi mavzuga o‘tish"}>

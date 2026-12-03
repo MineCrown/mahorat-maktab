@@ -1,0 +1,14 @@
+/* Menus stay bright and legible, including with a dark OS theme. */
+#menu.screen,#start.scr,#mahorat .bg-screen.m{background:radial-gradient(ellipse at top,#fffdf5 0%,#fff1c9 65%,#ffe5a0 100%);color:#342713}
+#menu.screen h1,#start.scr h1,#mahorat .m h1{color:#342713;text-shadow:none}
+#menu.screen .sub,#menu.screen .subtitle,#menu.screen .hint,#start.scr .sub,#start.scr .best,#mahorat .m .sub,#mahorat .m .best{color:#5b4b31;opacity:1}
+#menu.screen .btn,#menu.screen .ghost,#menu.screen .primary,#menu.screen .secondary,#start.scr .btn,#mahorat .m .btn{background:#fffdf7;color:#342713;border:1px solid #ddc795;box-shadow:0 4px 0 #dbc39355}
+#menu.screen #play,#start.scr #go1,#mahorat .m .btn.pri{background:#ffd45c;color:#342713;border-color:#dba82c}
+#menu.screen button:hover,#start.scr .btn:hover,#mahorat .m .btn:hover{background:#ffe8a2}
+#menu:not(.screen){background:linear-gradient(135deg,#fff8e8ee,#ffe8b5ee)}
+#panel{background:#fffdf8;color:#342713;border:1px solid #ead9b5;box-shadow:0 20px 65px #94642124}
+#panel h1,#panel h2,#panel p,#panel b,#panel td{color:#342713;opacity:1}
+#panel button.o,#panel .lg button{background:#fff;color:#342713;border:1px solid #d9c79e}
+#panel button.o.p,#panel .lg button.on{background:#ffd45c;color:#342713;border-color:#dba82c}
+#panel button:hover{background:#ffedb6;filter:none}
+#panel button:focus-visible{outline:3px solid #a15a10;outline-offset:3px}
