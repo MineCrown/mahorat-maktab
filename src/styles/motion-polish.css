@@ -15,3 +15,37 @@ html[data-mavzu=tungi] .motion-card::after{background:radial-gradient(260px circ
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.motion-card:hover{translate:0 -6px;border-color:#df8a32;box-shadow:0 18px 42px #a15a161a}.motion-card:hover::after{opacity:1}.motion-card:hover .feature-icon{background:#ffe3ad;transition:background .25s}html[data-mavzu=tungi] .motion-card:hover .feature-icon{background:#6d451d}.motion-card:focus-within{border-color:#df8a32}}
 @media(max-width:600px){.tortlik-panjarasi>.motion-card{padding:24px;min-height:0}.feature-icon{margin-bottom:20px}.brand-signature{padding:32px 0}}
 @media(prefers-reduced-motion:reduce){.motion-card{transition:none;translate:none}.brand-fill{background-size:100% 100%!important}.motion-card::after{transition:none}}
+
+/* Shared interaction motion: no layout movement and no endlessly looping effects. */
+:is(.toq-tugma,.yorqin-tugma,.xabar-tugma,.aloqa-tugma,.form-submit,.project-play){position:relative;isolation:isolate;overflow:hidden}
+:is(.toq-tugma,.yorqin-tugma,.xabar-tugma,.aloqa-tugma,.form-submit,.project-play)::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 20%,#ffffff35 48%,transparent 75%);translate:-130% 0}
+:is(.logo-qismi,.biligo-style-ai) img{transform-origin:50% 65%;transition:rotate .35s ease,scale .35s ease,filter .35s ease}
+:is(.toq-tugma,.yorqin-tugma,.xabar-tugma,.aloqa-tugma,.form-submit,.project-play,.mavzu-tugma,.school-gallery-controls button,.chat-form button,.support-dialog header button,.game-dialog header button,.language-menu summary){transition:transform .22s,scale .18s,box-shadow .22s,background-color .22s,border-color .22s}
+:is(.toq-tugma,.yorqin-tugma,.xabar-tugma,.aloqa-tugma,.form-submit,.project-play,.mavzu-tugma,.school-gallery-controls button,.chat-form button,.support-dialog header button,.game-dialog header button):active:not(:disabled){scale:.96}
+:is(.logo-qismi,.havolalar a,.project-play,.biligo-style-ai):focus-visible{outline:2px solid #e98926;outline-offset:5px}
+@media(prefers-reduced-motion:no-preference){
+  .support-dialog[open],.game-dialog[open]{animation:mahorat-panel-in .28s ease-out both}
+  .language-menu[open] .language-options{animation:mahorat-panel-in .2s ease-out both}
+  .faq-javob:not([hidden]){animation:mahorat-answer-in .25s ease-out both}
+  .biligo-style-ai>i{animation:mahorat-beacon 1.5s ease-out 2}
+  .mavzu-tugma svg,.project-play svg,.feature-icon svg,.school-gallery-controls svg{transition:rotate .3s,translate .3s,scale .3s}
+  .havolalar a::after{transition:transform .3s cubic-bezier(.22,1,.36,1);transform-origin:left}
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  :is(.toq-tugma,.yorqin-tugma,.xabar-tugma,.aloqa-tugma,.form-submit,.project-play):hover:not(:disabled)::after{animation:mahorat-sheen .65s ease-out}
+  .project-play:hover:not(:disabled){box-shadow:0 8px 24px #b6531933}
+  .project-play:hover svg{translate:4px 0}
+  .logo-qismi:hover img,.biligo-style-ai:hover img{rotate:-5deg;scale:1.09;filter:drop-shadow(0 3px 7px #ea832b55)}
+  .mavzu-tugma:hover svg{rotate:25deg;scale:1.08}
+  .motion-card:hover .feature-icon svg{translate:0 -2px;rotate:-6deg}
+  .school-gallery-controls button:first-child:hover svg{translate:-3px 0}
+  .school-gallery-controls button:last-child:hover svg{translate:3px 0}
+}
+@keyframes mahorat-sheen{to{translate:130% 0}}
+@keyframes mahorat-panel-in{from{opacity:.6;translate:0 12px;scale:.985}to{opacity:1;translate:0 0;scale:1}}
+@keyframes mahorat-answer-in{from{opacity:.5;translate:0 -5px}to{opacity:1;translate:0 0}}
+@keyframes mahorat-beacon{0%{box-shadow:0 0 0 0 #ef922740}100%{box-shadow:0 0 0 10px #ef922700}}
+@media(prefers-reduced-motion:reduce){
+  :is(.logo-qismi,.biligo-style-ai) img{transition:none}
+  :is(.toq-tugma,.yorqin-tugma,.xabar-tugma,.aloqa-tugma,.form-submit,.project-play,.mavzu-tugma,.school-gallery-controls button,.chat-form button,.support-dialog header button,.game-dialog header button,.language-menu summary,.language-options button,.ai-suggestions button){transition:none;transform:none!important;scale:1!important}
+}

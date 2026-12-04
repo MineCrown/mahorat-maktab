@@ -7,6 +7,8 @@ const cards=[...document.querySelectorAll(selectors)];
 cards.forEach(card=>card.classList.add('motion-card'));
 const media=gsap.matchMedia();
 media.add('(prefers-reduced-motion: no-preference)',()=>{
+  gsap.fromTo('.logo-qismi img',{y:-8,rotation:-6,scale:.9},{y:0,rotation:0,scale:1,duration:.8,ease:'back.out(1.4)',clearProps:'transform'});
+  gsap.fromTo('.qahramon .tugmalar-qatori>a',{y:12},{y:0,stagger:.08,duration:.55,ease:'power3.out',clearProps:'transform'});
   const tweens=new Set();
   const observer=new IntersectionObserver(entries=>{
     entries.forEach(({isIntersecting,target})=>{if(!isIntersecting)return;observer.unobserve(target);
