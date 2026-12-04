@@ -1,0 +1,17 @@
+.motion-card{position:relative;isolation:isolate;border:1px solid var(--chiziq,#eedecb);border-radius:24px;transition:border-color .25s,box-shadow .25s,translate .25s}
+.motion-card[data-jonlanish]{opacity:1;transform:none}
+.motion-card::after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;background:radial-gradient(260px circle at var(--glow-x,50%) var(--glow-y,0%),#ef92271b,transparent 75%);opacity:0;transition:opacity .25s}
+.feature-icon{width:52px;height:52px;display:grid;place-items:center;border-radius:16px;background:#fff0d7;color:#ac520c;margin-bottom:28px;border:1px solid #edb66055}
+.feature-icon svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.tortlik-panjarasi>.motion-card{padding:28px;min-height:260px}
+.tortlik-panjarasi>.motion-card strong{display:block;font-size:22px;line-height:1.3;margin-bottom:14px;letter-spacing:-.025em}
+.tortlik-panjarasi>.motion-card p{font-size:16px;line-height:1.75;margin:0}
+.reading-progress{position:fixed;top:0;left:0;width:100%;height:3px;background:linear-gradient(90deg,#ffad3b,#e56516);z-index:10000;transform:scaleX(0);transform-origin:left;pointer-events:none}
+.brand-signature{overflow:hidden;padding:56px 0 40px;border-top:1px solid var(--chiziq,#eedecb)}
+.brand-signature p{font-size:12px;letter-spacing:.2em;font-weight:700;color:var(--matn-xira);margin:0 0 20px}
+.brand-fill{display:block;font-size:clamp(58px,14vw,190px);line-height:1;letter-spacing:-.06em;font-weight:800;color:transparent;-webkit-text-stroke:1px #d78038;background:linear-gradient(90deg,#b85a15,#efa735) no-repeat;background-size:100% 100%;background-clip:text;-webkit-background-clip:text}
+html[data-mavzu=tungi] .feature-icon{background:#ec91231a;color:#ffb865;border-color:#ec912340}
+html[data-mavzu=tungi] .motion-card::after{background:radial-gradient(260px circle at var(--glow-x,50%) var(--glow-y,0%),#ffac3724,transparent 75%)}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.motion-card:hover{translate:0 -6px;border-color:#df8a32;box-shadow:0 18px 42px #a15a161a}.motion-card:hover::after{opacity:1}.motion-card:hover .feature-icon{background:#ffe3ad;transition:background .25s}html[data-mavzu=tungi] .motion-card:hover .feature-icon{background:#6d451d}.motion-card:focus-within{border-color:#df8a32}}
+@media(max-width:600px){.tortlik-panjarasi>.motion-card{padding:24px;min-height:0}.feature-icon{margin-bottom:20px}.brand-signature{padding:32px 0}}
+@media(prefers-reduced-motion:reduce){.motion-card{transition:none;translate:none}.brand-fill{background-size:100% 100%!important}.motion-card::after{transition:none}}

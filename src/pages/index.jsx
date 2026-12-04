@@ -132,7 +132,7 @@ export default function Page() {
           </p>
         </div>
         <div className={"tortlik-panjarasi"}>
-          <article className={"oddiy-karta"}>
+          <article className={"oddiy-karta"}><span className="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m20 0v-2a4 4 0 0 0-3-3.87M16 3a4 4 0 0 1 0 8"/><circle cx="9" cy="7" r="4"/></svg></span>
             <strong>
               {"Kichik guruhlar"}
             </strong>
@@ -140,7 +140,7 @@ export default function Page() {
               {"Har bir sinfda o‘quvchining faolligini ko‘rish va ustoz e’tiborini oshirish uchun guruhlar me’yorida\n              shakllantiriladi."}
             </p>
           </article>
-          <article className={"oddiy-karta"}>
+          <article className={"oddiy-karta"}><span className="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M7 2v4m10-4v4M3 10h18m-14 5 3 3 7-5"/></svg></span>
             <strong>
               {"Haftalik tahlil"}
             </strong>
@@ -148,7 +148,7 @@ export default function Page() {
               {"Topshiriq, baho va intizom bo‘yicha qisqa tahlil shakllantirilib, ota-onaga yetkaziladi."}
             </p>
           </article>
-          <article className={"oddiy-karta"}>
+          <article className={"oddiy-karta"}><span className="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a4 4 0 0 0-4-3H3Zm18 0h-5a3 3 0 0 0-3 3v14a4 4 0 0 1 4-3h4Z"/></svg></span>
             <strong>
               {"Til va fan muvozanati"}
             </strong>
@@ -156,7 +156,7 @@ export default function Page() {
               {"Asosiy fanlar bilan birga til, nutq va mantiqiy fikrlash ko‘nikmalari ham kuchaytiriladi."}
             </p>
           </article>
-          <article className={"oddiy-karta"}>
+          <article className={"oddiy-karta"}><span className="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m8 12 3 3 5-6"/><rect x="4" y="3" width="16" height="19" rx="3"/></svg></span>
             <strong>
               {"Qabul jarayoni aniq"}
             </strong>
@@ -775,6 +775,7 @@ export default function Page() {
         </div>
       </div>
     </section>
+    <section className="brand-signature" aria-label="Mahorat IT–MED School"><div className="konteyner"><p>MAHORAT IT–MED SCHOOL</p><span className="brand-fill" aria-hidden="true">MAHORAT</span></div></section>
   </main>
   <footer className={"oyoq"}>
     <div className={"konteyner oyoq-ichki"}>
